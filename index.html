@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Deco Studio · Hand-troweled plaster, San Diego">
 <meta property="og:description" content="Venetian plaster, tadelakt, Roman clay and microcement for showers, fireplaces, vent hoods and whole interiors.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Deco Studio","url":"https://decostudiosd.com/","telephone":"+1-619-636-4373","email":"info@decostudiosd.com","slogan":"Art is the business soul","address":{"@type":"PostalAddress","addressLocality":"San Diego","addressRegion":"CA","addressCountry":"US"},"areaServed":["Point Loma","La Jolla","Del Mar","Encinitas","Rancho Santa Fe","Carlsbad","Oceanside","San Diego","Southern California"],"knowsAbout":["Venetian plaster","Tadelakt","Marmorino","Roman clay","Microcement","Lime paint","Metallic plaster","Fluted plaster"],"sameAs":["https://www.instagram.com/decostudio.sd","https://www.facebook.com/profile.php?id=61555716312313"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Deco Studio","url":"https://decostudiosd.com/","telephone":"+1-619-636-4373","email":"david@decostudiosd.com","slogan":"Art is the business soul","address":{"@type":"PostalAddress","addressLocality":"San Diego","addressRegion":"CA","addressCountry":"US"},"areaServed":["Point Loma","La Jolla","Del Mar","Encinitas","Rancho Santa Fe","Carlsbad","Oceanside","San Diego","Southern California"],"knowsAbout":["Venetian plaster","Tadelakt","Marmorino","Roman clay","Microcement","Lime paint","Metallic plaster","Fluted plaster"],"sameAs":["https://www.instagram.com/decostudio.sd","https://www.facebook.com/profile.php?id=61555716312313"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -460,7 +460,7 @@ form .btn{justify-self:start}
       <p class="lede" style="margin-top:18px">A few details and, if you have them, plans or photos. We reply with next steps and a time to talk.</p>
       <div class="direct">
         <a href="tel:+16196364373"><small>Call or text</small>(619) 636-4373</a>
-        <a href="mailto:info@decostudiosd.com"><small>Email</small>info@decostudiosd.com</a>
+        <a href="mailto:david@decostudiosd.com"><small>Email</small>david@decostudiosd.com</a>
         <a href="https://www.instagram.com/decostudio.sd"><small>Instagram</small>@decostudio.sd</a>
       </div>
     </div>
@@ -472,7 +472,8 @@ form .btn{justify-self:start}
       <label>Project<select id="f-type" name="type"><option>Shower or bathroom</option><option>Fireplace</option><option>Kitchen vent hood</option><option>Whole-home interior</option><option>Exterior</option><option>Commercial space</option><option>Furniture or pots</option><option>Not sure yet</option></select></label>
       <label>Project location<input id="f-city" name="city" list="areas" placeholder="City or ZIP" autocomplete="address-level2"></label><datalist id="areas"><option value="San Diego"><option value="La Jolla"><option value="Del Mar"><option value="Rancho Santa Fe"><option value="Encinitas"><option value="Carlsbad"><option value="Oceanside"><option value="Orange County"><option value="Los Angeles"><option value="Malibu"></datalist>
       <label class="full">Tell us about it<textarea id="f-msg" name="message" placeholder="Rooms, finish ideas, timing"></textarea></label>
-      <p class="full note" style="grid-column:1/-1;margin:0">Have plans or photos? Attach them to the email this opens, or send them to info@decostudiosd.com.</p>
+      <p class="full note" style="grid-column:1/-1;margin:0">Have plans or photos? Email them to david@decostudiosd.com, and we will match them to your request.</p>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <button class="btn" type="submit">Send request</button>
       <p id="sent" role="status"></p>
     </form>
@@ -491,16 +492,16 @@ footer{background:var(--acc);color:var(--accink);padding:clamp(48px,7vw,96px) ma
   <div class="frow">
     <i>Art is the business soul</i>
     <span>Decorative plaster · San Diego, CA · CSLB #1101656</span>
-    <span><a href="tel:+16196364373">(619) 636-4373</a> · <a href="mailto:info@decostudiosd.com">info@decostudiosd.com</a></span>
+    <span><a href="tel:+16196364373">(619) 636-4373</a> · <a href="mailto:david@decostudiosd.com">david@decostudiosd.com</a></span>
     <span>© 2026 Deco Studio</span>
   </div>
 </footer>
 
 <script>
 {
-/* Form delivery. Leave FORM_ENDPOINT empty to open the visitor's email app; paste a Formspree or Web3Forms endpoint to send directly. */
-const FORM_ENDPOINT='';
-const CONTACT_EMAIL='info@decostudiosd.com';
+/* Form delivery: FORM_KEY is the Web3Forms access key (public by design; it can only email CONTACT_EMAIL's inbox). Empty = open the visitor's email app instead. */
+const FORM_KEY='fe14c6e3-4a30-49d8-a6cd-b9a933b99d4f';
+const CONTACT_EMAIL='david@decostudiosd.com';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(RM)document.documentElement.classList.add('rm');
 const $=id=>document.getElementById(id),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -669,13 +670,16 @@ reel();frame();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-role]');if(a)$('f-role').value=a.dataset.role});
 
 /* form */
-$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.trim(),m=$('f-email').value.trim();
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,n=$('f-name').value.trim(),m=$('f-email').value.trim();
   if(!n||!/.+@.+\..+/.test(m)){$('sent').textContent='Please add your name and a valid email.';return}
-  const d=Object.fromEntries(new FormData(e.target));
-  if(FORM_ENDPOINT){$('sent').textContent='Sending…';
-    fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(e.target),headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw 0;$('sent').textContent=`Thanks, ${n}. We will be in touch soon.`;e.target.reset()}).catch(()=>{$('sent').textContent='That did not go through. Please email info@decostudiosd.com or call (619) 636-4373.'});return}
+  if(f.botcheck?.checked)return;
+  const d=Object.fromEntries(new FormData(f)),subj='New website inquiry: '+d.type+(d.city?' in '+d.city:'');
+  if(FORM_KEY){const b=f.querySelector('button[type=submit]'),fd=new FormData();
+    [['access_key',FORM_KEY],['subject',subj],['from_name','Deco Studio website'],['name',d.name],['email',d.email],['Phone',d.phone||'—'],['I am a',d.role],['Project',d.type],['Location',d.city||'—'],['Message',d.message||'—']].forEach(([k,v])=>fd.append(k,v));
+    b.disabled=true;$('sent').textContent='Sending…';
+    fetch('https://api.web3forms.com/submit',{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(r=>r.json()).then(j=>{if(!j.success)throw 0;$('sent').textContent=`Thanks, ${n}. Your request is in, and we will be in touch soon.`;f.reset()}).catch(()=>{$('sent').textContent=`That did not go through. Please email ${CONTACT_EMAIL} or call (619) 636-4373.`}).finally(()=>{b.disabled=false});return}
   const body=`Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}\nI am a: ${d.role}\nProject: ${d.type}\nLocation: ${d.city}\n\n${d.message}`;
-  location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Project inquiry: '+d.type+(d.city?' in '+d.city:''))}&body=${encodeURIComponent(body)}`;
+  location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
   $('sent').textContent=`Thanks, ${n}. Your email app should open with the details filled in. If it does not, email ${CONTACT_EMAIL} or call (619) 636-4373.`});
 }
 </script>

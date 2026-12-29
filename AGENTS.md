@@ -35,9 +35,9 @@ Most content lives in those arrays at the top of the script. To add a project to
 
 Near the top of the script:
 
-- `FORM_ENDPOINT = ''` opens the visitor's email app with the form filled in.
-- Pasting a Formspree or Web3Forms endpoint URL there sends submissions directly instead.
-- `CONTACT_EMAIL` is where inquiries go.
+- `FORM_KEY` is the Web3Forms access key. Submissions are emailed to the inbox that key belongs to (david@decostudiosd.com). The key is public by design.
+- If `FORM_KEY` is empty, the form opens the visitor's email app instead.
+- `CONTACT_EMAIL` is the address shown on the site and used in error messages.
 
 ## Rules
 

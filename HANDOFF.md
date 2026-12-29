@@ -1,6 +1,6 @@
 # How the Deco Studio website is set up
 
-decostudiosd.com is a single-page static website. Deco Studio owns the domain and the code; Max hosts it and makes changes.
+decostudiosd.com is a single-page static website. Deco Studio owns the domain and email; Max hosts the site and makes changes.
 
 ## Who owns what
 
@@ -8,7 +8,7 @@ decostudiosd.com is a single-page static website. Deco Studio owns the domain an
 |---|---|---|
 | Domain (decostudiosd.com) | GoDaddy | Deco Studio |
 | Email (Microsoft 365) | GoDaddy | Deco Studio |
-| Website files | GitHub: `decostudiosd-ctrl/Website` | Deco Studio (Max is a collaborator) |
+| Website files | GitHub: `mjjones4254/deco-studio-website` (private) | Max (can be transferred to Deco Studio at any time) |
 | Hosting | Vercel, on Max's Pro team | Max |
 
 Every change saved to the GitHub repository goes live on decostudiosd.com in about a minute.
@@ -28,19 +28,15 @@ Every other record, including the MX, TXT and autodiscover records for Microsoft
 
 **Day to day, Max makes the changes.** Send him what you want, such as new photos, wording or a new service. He edits the site with Claude, and it goes live by itself.
 
-**Small text fixes, any time:** open `index.html` on github.com, click the pencil icon, edit, and click **Commit changes**.
-
 **If a change breaks something:** in Vercel, open the project's **Deployments** list, find the last good version and choose **Promote to Production**. The site goes back right away.
 
 ## Contact form
 
-Pressing **Send request** opens the visitor's email app with everything filled in, addressed to info@decostudiosd.com.
-
-To have inquiries arrive without the visitor's email app, create a free form at formspree.io or web3forms.com and paste its endpoint URL into `const FORM_ENDPOINT='';` near the top of the script in `index.html`. Free form plans cap submissions per month and don't accept file uploads, so the form asks people to email their plans.
+Inquiries are sent through Web3Forms straight to david@decostudiosd.com, with the visitor's email set as reply-to. The Web3Forms account is under david@decostudiosd.com (sign in with a code emailed there; no password). The free plan covers 250 submissions a month and doesn't accept attachments, so the form asks people to email plans or photos to david@decostudiosd.com.
 
 ## Moving the hosting later
 
-If the site ever needs to leave Max's Vercel, it can move to Deco Studio's own free Cloudflare Pages or Netlify account. Connect the same GitHub repository there, then repoint the two DNS records above (Cloudflare also requires moving the domain's nameservers; copy every email record first).
+If the site ever needs to leave Max's Vercel, Max transfers the GitHub repository to Deco Studio, which connects it to its own hosting (Vercel Pro, or free Cloudflare Pages or Netlify) and repoints the two DNS records above. Cloudflare also requires moving the domain's nameservers; copy every email record first.
 
 ## GoDaddy subscriptions
 
