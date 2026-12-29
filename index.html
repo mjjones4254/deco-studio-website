@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deco Studio | Venetian Plaster &amp; Tadelakt, San Diego &amp; Southern California</title>
+<meta name="robots" content="noindex,nofollow">
+<title>Preview · Deco Studio | Venetian Plaster &amp; Tadelakt, San Diego &amp; Southern California</title>
 <meta name="description" content="Deco Studio applies Venetian plaster, tadelakt, Roman clay, microcement and lime paint by hand for homes and businesses across Southern California from a San Diego studio. Licensed, bonded and insured. CSLB #1101656.">
 <link rel="canonical" href="https://decostudiosd.com/">
 <link rel="icon" href="/favicon.png" type="image/png">
@@ -178,14 +179,70 @@ dialog img{max-height:80svh;width:auto;margin:0 auto;border-radius:2px}
 .lbbar{display:flex;align-items:center;gap:10px;padding-top:14px}
 .lbbar p{margin:0 auto 0 0;font:500 14px Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:.04em}
 .lbbar button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid rgb(255 255 255/.45);background:transparent;color:#fff;font:600 15px Manrope,sans-serif;cursor:pointer;padding:0 14px}
+.work-tools{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;padding-inline:max(5vw,18px)}
+.work-tools select,.work-tools a,.films a{font:600 15px Manrope,sans-serif;color:var(--acc)}
+.work-tools select{max-width:calc(100% - 140px);min-height:46px;border-radius:24px;background:var(--bg);border:1px solid var(--line);padding:0 16px;cursor:pointer}
+.work-tools a,.films a{text-underline-offset:5px}
+.work-tools .arrows{margin-left:auto}
+.work-tools output{font-size:14px;color:var(--mute)}
+.card.object .ph{background:var(--soft)}
+.card.object img{width:100%;object-fit:contain}
+.films{margin:clamp(20px,3vw,46px) max(5vw,18px) 0;border-top:1px solid var(--line);padding-top:clamp(36px,5vw,76px)}
+.film-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px}
+.film-head h2{font-size:clamp(30px,3.6vw,52px)}
+.film-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(14px,2vw,28px);margin-top:32px}
+.film-grid .film{cursor:pointer;text-align:left;display:block;color:inherit;text-decoration:none}
+.film-cover{position:relative;display:grid;place-items:center;background:var(--deep);aspect-ratio:16/9;overflow:hidden;border-radius:3px}
+.film-cover img{position:absolute;width:100%;height:100%;object-fit:cover;transition:scale .6s}
+.film-cover::after{content:"";z-index:1;width:52px;height:52px;border-radius:50%;border:1px solid #fffd;background:#17120e66 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath fill='white' d='M6 3L19 11L6 19Z'/%3E%3C/svg%3E") center no-repeat;transition:background-color .25s}
+.film:hover .film-cover::after,.film:focus-visible .film-cover::after{background-color:#734d19}
+.film:hover img{scale:1.04}
+.film.short .film-cover{aspect-ratio:4/5}
+.film.short img{height:195%;width:auto;max-width:none;left:50%;top:50%;transform:translate(-50%,-50%)}
+.film h3{font-size:clamp(17px,1.5vw,21px);margin:16px 0 6px;line-height:1.1}
+.film small{font:400 14px Manrope,sans-serif;color:var(--mute)}
+#player{width:min(94vw,1120px,142svh)}
+#player.vertical{width:min(94vw,45svh)}
+#player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+#player.vertical iframe{aspect-ratio:9/16}
+#player a{color:#fff;text-underline-offset:4px;font-size:14px;margin-right:auto}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:620px){
+  .work-tools{gap:12px 14px}
+  .work-tools .arrows{order:3}
+  .work-tools output{order:2}
+  .work-tools a{flex:1;text-align:right}
+  .film-grid{grid-template-columns:1fr;gap:26px}
+  .film.short .film-cover{aspect-ratio:1/1}
+  .film.short img{height:242%}
+  .lbbar{flex-wrap:wrap;justify-content:center}
+  .lbbar p{flex-basis:100%;line-height:1.4;text-align:center}
+  dialog img{max-height:70svh}
+}
 </style>
 <section class="hs" id="work">
   <div class="stg">
-    <div class="top"><div><h2>Selected work</h2><p style="margin-top:14px">Showers, fireplaces, arches and full rooms. Swipe or drag sideways to browse, and tap any project to see it larger.</p></div><div class="arrows"><button id="tprev" aria-label="Previous projects">←</button><button id="tnext" aria-label="Next projects">→</button></div></div>
+    <div class="top"><div><h2>Selected work</h2><p style="margin-top:14px">Browse by category or swipe through the photos. Select a project for a closer look.</p></div></div>
+    <div class="work-tools">
+      <select id="category" aria-label="Filter project photos"><option value="">All work</option></select>
+      <a href="#videos">Watch videos ↓</a>
+      <output id="count" for="category"></output>
+      <div class="arrows"><button id="tprev" aria-label="Previous projects">←</button><button id="tnext" aria-label="Next projects">→</button></div></div>
     <div class="track" id="track" tabindex="0" aria-label="Project photos, scroll sideways"></div>
     <div class="prog"><i id="prog"></i></div>
+    <div class="films" id="videos" role="region" aria-labelledby="video-title">
+      <div class="film-head">
+        <h2 id="video-title">Project videos</h2>
+        <a href="https://www.youtube.com/@PLASTERDESIGN-567" target="_blank" rel="noopener noreferrer">Deco Studio on YouTube ↗</a>
+      </div>
+      <div class="film-grid" id="films"></div>
+    </div>
   </div>
-  <dialog id="lb" aria-label="Project photo">
+  <dialog id="player" aria-label="Project video">
+    <div id="screen"></div>
+    <div class="lbbar"><a target="_blank" rel="noopener noreferrer" id="watch">Watch on YouTube ↗</a><button id="stop" autofocus>Close</button></div>
+  </dialog>
+  <dialog id="lb" aria-label="Portfolio photo">
     <img id="lbimg" alt="">
     <div class="lbbar"><p id="lbcap"></p><button id="lbprev" aria-label="Previous photo">←</button><button id="lbnext" aria-label="Next photo">→</button><button id="lbx">Close</button></div>
   </dialog>
@@ -268,6 +325,13 @@ dialog img{max-height:80svh;width:auto;margin:0 auto;border-radius:2px}
 .sheen+span{display:flex;justify-content:space-between;font-size:13px;color:#8f8474;margin-top:4px}
 .fin .note{color:#8f8474}
 @media(max-width:860px){.fin .wrap{grid-template-columns:minmax(0,1fr)}.view{position:static}.tabs{flex-direction:row;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding-bottom:4px}.tabs button{flex:none;border:1px solid #3a3129!important;border-radius:999px;padding:0 18px;font-size:14px;min-height:44px;scroll-snap-align:start}.tabs button[aria-selected=true]{background:var(--cream);color:var(--deep)}.tabs button::after{display:none!important}.vinfo{grid-template-columns:minmax(0,1fr)}}
+.boards{max-width:1320px;margin:clamp(40px,6vw,84px) auto 0;border-top:1px solid #453a31;padding-top:32px}
+.boards h3{font-size:clamp(23px,2.4vw,32px)}
+#samples{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(7px,1vw,16px);margin-top:22px}
+#samples button{border:0;background:transparent;padding:0;cursor:zoom-in;overflow:hidden;border-radius:3px}
+#samples img{width:100%;aspect-ratio:1;object-fit:cover;transition:scale .5s}
+#samples button:hover img{scale:1.06}
+@media(max-width:860px){#samples{grid-template-columns:repeat(3,1fr)}}
 </style>
 <section class="band fin" id="explore">
   <div class="wrap">
@@ -285,6 +349,7 @@ dialog img{max-height:80svh;width:auto;margin:0 auto;border-radius:2px}
       <p class="note">Textures are drawn live to show character; final color and pattern are set on sample boards.</p>
     </div>
   </div>
+  <div class="boards" id="boards"><h3>Studio sample boards</h3><div id="samples"></div></div>
 </section>
 
 <style>
@@ -475,7 +540,7 @@ form .btn{justify-self:start}
       <label class="full">Tell us about it<textarea id="f-msg" name="message" placeholder="Rooms, finish ideas, timing"></textarea></label>
       <p class="full note" style="grid-column:1/-1;margin:0">Have plans or photos? Email them to david@decostudiosd.com, and we will match them to your request.</p>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <button class="btn" type="submit">Send request</button>
+      <button class="btn" type="button" disabled>Send request</button><span class="note">Contact form disabled for this preview.</span>
       <p id="sent" role="status"></p>
     </form>
   </div>
@@ -498,7 +563,7 @@ footer{background:var(--acc);color:var(--accink);padding:clamp(48px,7vw,96px) ma
     <div class="finfo">
       <div><b>Decorative plaster studio</b><p>San Diego, CA · Projects across Southern California</p><p>CSLB Lic. #1101656 · Licensed, bonded &amp; insured</p></div>
       <p><a href="tel:+16196364373">(619) 636-4373</a><br><a href="mailto:david@decostudiosd.com">david@decostudiosd.com</a><br><a href="https://www.instagram.com/decostudio.sd">@decostudio.sd</a></p>
-      <nav class="flinks" aria-label="Footer"><a href="#finishes">Finishes</a><a href="#work">Work</a><a href="#services">Services</a><a href="#trade">For the trade</a><a href="#contact">Contact</a></nav>
+      <nav class="flinks" aria-label="Footer"><a href="#finishes">Finishes</a><a href="#work">Work</a><a href="#videos">Videos</a><a href="#services">Services</a><a href="#trade">For the trade</a><a href="#contact">Contact</a></nav>
       <p class="fcopy">© 2026 Deco Studio</p>
     </div>
     <div class="flogo" id="fword" role="img" aria-label="Deco Studio, art is the business soul"></div>
@@ -507,9 +572,6 @@ footer{background:var(--acc);color:var(--accink);padding:clamp(48px,7vw,96px) ma
 
 <script>
 {
-/* Form delivery: FORM_KEY is the Web3Forms access key (public by design; it can only email CONTACT_EMAIL's inbox). Empty = open the visitor's email app instead. */
-const FORM_KEY='fe14c6e3-4a30-49d8-a6cd-b9a933b99d4f';
-const CONTACT_EMAIL='david@decostudiosd.com';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(RM)document.documentElement.classList.add('rm');
 const $=id=>document.getElementById(id),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -538,38 +600,142 @@ const words=[...big.children];
 
 /* horizontal reel */
 const G=[
- ['fluted-fireplace','Fluted fireplace','Fireplaces'],['malibu-shower','Malibu shower','Showers & baths'],['arches','Entry arches','Sculpted plaster'],
- ['fireplace-living','Venetian fireplace wall','Fireplaces'],['bar-front','Bar front with inset logo','Commercial'],['primary-bath','Primary bath','Showers & baths'],
- ['relief-fireplace','Sculpted relief fireplace','Art & relief'],['niches','Niches and built-ins','Sculpted plaster'],['commercial-interior','Hospitality interior','Commercial'],
- ['venetian-texture','Textured Venetian wall','Walls'],['silver-chula-vista','Silver plaster, Chula Vista','Walls'],['curved-wall','Curved shower wall','Showers & baths'],
- ['portola-bedroom','Lime paint bedroom','Walls & ceilings'],['lime-doors','Lime-painted closet doors','Walls & ceilings'],['tree-relief','Tree of life relief','Art & relief'],['exterior-floor','Exterior floor finish','Exterior']];
-const track=$('track');
-track.innerHTML=G.map(([f,t,c],i)=>`<button class="card" data-i="${i}"><div class="ph"><img src="img/${f}.webp" loading="lazy" alt="${t}"></div><h3>${t}</h3><span>${c}</span></button>`).join('');
-const cards=[...track.children],tprev=$('tprev'),tnext=$('tnext');
+  ["fluted-fireplace","Fluted fireplace","Fireplaces"],
+  ["malibu-shower","Malibu shower","Showers & baths"],
+  ["wave-relief","Wave relief","Sculpted plaster","Curving relief wall with fine combed lines beneath a ribbon of light"],
+  ["arches","Entry arches","Sculpted plaster"],
+  ["fireplace-living","Venetian fireplace wall","Fireplaces"],
+  ["bar-front","Bar front with inset logo","Commercial"],
+  ["arched-fireplace","Arched fireplace","Fireplaces","White plaster arch framing a black firebox above a continuous raised hearth"],
+  ["primary-bath","Primary bath","Showers & baths"],
+  ["relief-fireplace","Sculpted relief fireplace","Art & relief"],
+  ["niches","Niches and built-ins","Sculpted plaster"],
+  ["warm-plaster","Warm plaster interior","Walls & ceilings","Warm hand-troweled plaster meeting dark wood trim and a curved corner"],
+  ["commercial-interior","Hospitality interior","Commercial"],
+  ["venetian-texture","Textured Venetian wall","Walls"],
+  ["silver-chula-vista","Silver plaster, Chula Vista","Walls"],
+  ["curved-wall","Curved shower wall","Showers & baths"],
+  ["portola-bedroom","Lime paint bedroom","Walls & ceilings"],
+  ["lime-doors","Lime-painted closet doors","Walls & ceilings"],
+  ["tree-relief","Tree of life relief","Art & relief"],
+  ["exterior-floor","Exterior floor finish","Exterior"],
+  ["shower","Shower niche","Showers & baths","Recessed niche and rainfall shower head in a seamless gray plaster shower"],
+  ["lime-ceiling","Lime-painted ceiling","Walls & ceilings","Mottled gray lime paint on a ceiling above tall windows"],
+  ["roman-clay","Roman clay wall","Walls","Natural light falling across a Roman clay dining room wall"],
+  ["paired-vessels","Two plaster vessels","Decorative objects","Charcoal and sand-colored cylindrical vessels beside two hand tools"],
+  ["layered-frame","Stepped frame","Art & relief","Layers of pale bevelled molding surrounding a photograph of an arched passage"],
+  ["gold-arc","Gold arc","Art & relief","A sweeping gold line between two fields of cream and warm taupe"],
+  ["trailing-planter","Trailing planter","Decorative objects","Trailing vines spilling over a pale cylindrical plaster pot"],
+  ["bronze-panel","Bronze tones","Art & relief","Dark textured panel with a cloud of warm bronze color across the surface"],
+  ["charcoal-frame","Charcoal frame","Art & relief","Textured charcoal frame around a black and white street photograph"],
+  ["sand-vessel","Tall vessel","Decorative objects","Tall sand-colored cylinder with a finely textured finish"],
+  ["gold-circle","Gold circle","Art & relief","Gold circle and fine drips across a dark textured panel"],
+  ["pale-frame","Ivory frame","Art & relief","Matte ivory surround framing an abstract work in deep teal and brown"],
+  ["rimmed-planter","Rimmed planter","Decorative objects","Green leaves above a light tapered pot with a raised rim"],
+  ["dark-relief","Framed relief","Art & relief","Raised dark relief set against a white mat inside a wood frame"],
+  ["blue-frame","Blue frame","Art & relief","Long blue frame surrounding a coastal photograph"],
+  ["charcoal-vessel","Charcoal vessel","Decorative objects","Low dark vessel with a textured exterior and a pale interior"],
+  ["smoke-frame","Smoky frame","Art & relief","Smoky gray frame around a black and amber abstract piece"]
+];
+const boards=[
+  ["sample-pearl","Pearl gray","Sample boards","Pale gray plaster sample with a softly rounded corner"],
+  ["sample-crosshatch","Crosshatch","Sample boards","Cream finish with patches of fine crosshatched texture"],
+  ["sample-sand","Warm sand","Sample boards","Sand-colored sample board with a softly mottled surface"],
+  ["sample-strata","Fine layers","Sample boards","Fine horizontal lines in a warm beige finish"],
+  ["sample-seam","Dark seam","Sample boards","Rough pale layers exposing a dark central seam"],
+  ["sample-coast","Blue and earth","Sample boards","Blue-green and earthen tones meeting in an irregular edge"],
+  ["sample-mist","Smoked silver","Sample boards","Clouds of charcoal and silver on a textured sample board"],
+  ["sample-reed","Vertical grain","Sample boards","Fine vertical ridges in a deep plum finish"],
+  ["sample-pattern","Floral stencil","Sample boards","Four floral patterns in copper tones on a dark sample board"]
+];
+const track=$('track'),category=$('category'),tprev=$('tprev'),tnext=$('tnext');
+let projects=G,cards=[];
+for(const c of new Set(G.map(item=>item[2])))category.add(new Option(c,c));
+function showProjects(){
+  projects=G.filter(([, ,c])=>!category.value||category.value===c);
+  track.innerHTML=projects.map(([f,t,c,alt=t],i)=>{
+    const object=c==='Decorative objects'||c==='Art & relief';
+    return `<button class="card${object?' object':''}" data-i="${i}"><div class="ph"><img src="img/${f}.webp" loading="lazy" draggable="false" alt="${esc(alt)}"></div><h3>${esc(t)}</h3><span>${esc(c)}</span></button>`;
+  }).join('');
+  cards=[...track.children];
+  $('count').textContent=projects.length+(projects.length===1?' photo':' photos');
+  track.scrollLeft=0;
+  moved=false;
+  reel();
+}
+category.addEventListener('change',showProjects);
+$('samples').innerHTML=boards.map(([f,t,,alt],i)=>`<button data-i="${i}" title="${esc(t)}"><img loading="lazy" src="img/${f}.webp" alt="${esc(alt)}"></button>`).join('');
 function reel(){const max=track.scrollWidth-track.clientWidth,x=track.scrollLeft;prog.style.width=(max>0?x/max*100:100)+'%';tprev.disabled=x<4;tnext.disabled=x>max-4;
-  if(!RM){const tr=track.getBoundingClientRect();cards.forEach(c=>{const cr=c.getBoundingClientRect();if(cr.right<tr.left||cr.left>tr.right)return;const o=(cr.left+cr.width/2-tr.left)/tr.width-.5;c.querySelector('img').style.transform=`translateX(${(-8-o*8).toFixed(2)}%)`})}}
+  if(!RM){const tr=track.getBoundingClientRect();cards.forEach(c=>{if(c.classList.contains('object'))return;const cr=c.getBoundingClientRect();if(cr.right<tr.left||cr.left>tr.right)return;const o=(cr.left+cr.width/2-tr.left)/tr.width-.5;c.querySelector('img').style.transform=`translateX(${(-8-o*8).toFixed(2)}%)`})}}
 const stepW=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0);
 tprev.addEventListener('click',()=>track.scrollBy({left:-stepW()*2,behavior:RM?'auto':'smooth'}));
 tnext.addEventListener('click',()=>track.scrollBy({left:stepW()*2,behavior:RM?'auto':'smooth'}));
-track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();track.scrollBy({left:stepW(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();track.scrollBy({left:-stepW(),behavior:'smooth'})}});
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();track.scrollBy({left:stepW(),behavior:RM?'auto':'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();track.scrollBy({left:-stepW(),behavior:RM?'auto':'smooth'})}});
 let rq=0;track.addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;reel()})},{passive:true});
 /* drag to scroll with a mouse */
 let dx=null,dl=0,moved=false;
 track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dx=e.clientX;dl=track.scrollLeft;moved=false});
 addEventListener('pointermove',e=>{if(dx===null)return;const d=e.clientX-dx;if(Math.abs(d)>5&&!moved){moved=true;track.classList.add('drag')}if(moved)track.scrollLeft=dl-d});
-addEventListener('pointerup',()=>{if(dx===null)return;dx=null;if(moved){track.classList.remove('drag');const w=stepW();track.scrollTo({left:Math.round(track.scrollLeft/w)*w,behavior:'smooth'})}});
+addEventListener('pointerup',()=>{if(dx===null)return;dx=null;if(moved){track.classList.remove('drag');const w=stepW();track.scrollTo({left:Math.round(track.scrollLeft/w)*w,behavior:RM?'auto':'smooth'})}});
 track.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
-const lb=$('lb');let li=0;
-function openLb(i){li=(i+G.length)%G.length;const[f,t,c]=G[li];$('lbimg').src='img/'+f+'.webp';$('lbimg').alt=t;$('lbcap').textContent=t+' · '+c;if(!lb.open)lb.showModal()}
-track.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLb(+c.dataset.i)});
+const lb=$('lb');let li=0,album=projects;
+function openLb(i,items=album){
+  album=items;
+  li=(i+album.length)%album.length;
+  const [f,t,c,alt=t]=album[li];
+  $('lbimg').src='img/'+f+'.webp';
+  $('lbimg').alt=alt;
+  $('lbcap').textContent=t+' · '+c;
+  $('lbprev').hidden=$('lbnext').hidden=album.length===1;
+  if(!lb.open)lb.showModal();
+}
+track.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLb(+c.dataset.i,projects)});
+$('samples').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(+b.dataset.i,boards)});
 $('lbprev').addEventListener('click',()=>openLb(li-1));$('lbnext').addEventListener('click',()=>openLb(li+1));$('lbx').addEventListener('click',()=>lb.close());
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openLb(li-1);if(e.key==='ArrowRight')openLb(li+1)});
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 
+/* Project films. Load a single YouTube player only when a visitor requests it. */
+const films=[
+  ["XUJO-xhbDKM","Tadelakt primary bath","Showers & baths"],
+  ["p4trGPhgW7E","Fluted wall","Sculpted plaster"],
+  ["kzSFKxLd_tc","Hotel Laguna Beach","Commercial"],
+  ["bDmaiXU0TPk","Roman clay bedroom","Walls & ceilings",true],
+  ["xKiAG31UUGw","Mandala","Art & relief",true],
+  ["VOK7Conn0K8","Microcement and Tadelakt","Showers & baths",true]
+];
+const player=$('player'),screenBox=$('screen');
+$('films').innerHTML=films.map(([id,title,category,short],i)=>{
+  const url='https://www.youtube.com/'+(short?'shorts/':'watch?v=')+id;
+  return `<a class="film${short?' short':''}" href="${url}" data-film="${i}" aria-haspopup="dialog" aria-label="Play ${esc(title)}">
+    <span class="film-cover"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"></span>
+    <h3>${esc(title)}</h3><small>${esc(category)}</small></a>`;
+}).join('');
+$('films').addEventListener('click',e=>{
+  const link=e.target.closest('a[data-film]');
+  if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  const [id,title,,short]=films[+link.dataset.film];
+  const frame=document.createElement('iframe');
+  frame.title=title;
+  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen=true;
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+  $('watch').href=link.href;
+  player.classList.toggle('vertical',!!short);
+  player.setAttribute('aria-label',title);
+  screenBox.replaceChildren(frame);
+  player.showModal();
+});
+$('stop').addEventListener('click',()=>player.close());
+player.addEventListener('click',e=>{if(e.target===player)player.close()});
+player.addEventListener('close',()=>screenBox.replaceChildren());
+
 /* services */
 const S=[['Residential',[['Showers & full baths','malibu-shower'],['Fireplaces','relief-fireplace'],['Kitchen vent hoods'],['Whole-home interiors','portola-bedroom'],['Exterior plaster','exterior-floor']]],
  ['Commercial',[['Cocktail bars','bar-front'],['Clothing stores'],['Breweries'],['Restaurants & hospitality','commercial-interior']]],
- ['Decorative objects',[['Furniture'],['Plaster pots'],['Relief art','tree-relief']]]];
+ ['Decorative objects',[['Furniture'],['Plaster pots','paired-vessels'],['Relief art','tree-relief']]]];
 $('slist').innerHTML=S.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,im])=>`<li${im?` data-img="${im}"`:''}>${im?`<img src="img/${im}.webp" alt="" loading="lazy">`:''}${n}</li>`).join('')}</ul></div>`).join('');
 const pk=$('peek'),pki=$('peekimg');let mx=0,my=0,tx=0,ty=0,pr=0;
 $('slist').addEventListener('pointerover',e=>{const l=e.target.closest('li[data-img]');if(l){pki.src='img/'+l.dataset.img+'.webp';pk.classList.add('on')}else pk.classList.remove('on')});
@@ -672,23 +838,13 @@ const req=()=>{if(!q)q=requestAnimationFrame(frame)};
 addEventListener('scroll',req,{passive:true});
 addEventListener('resize',()=>{reel();req()});
 addEventListener('load',()=>{reel();req()});
-reel();frame();
+showProjects();frame();
 
 /* role links preselect form */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-role]');if(a)$('f-role').value=a.dataset.role});
 
-/* form */
-$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,n=$('f-name').value.trim(),m=$('f-email').value.trim();
-  if(!n||!/.+@.+\..+/.test(m)){$('sent').textContent='Please add your name and a valid email.';return}
-  if(f.botcheck?.checked)return;
-  const d=Object.fromEntries(new FormData(f)),subj='New website inquiry: '+d.type+(d.city?' in '+d.city:'');
-  if(FORM_KEY){const b=f.querySelector('button[type=submit]'),fd=new FormData();
-    [['access_key',FORM_KEY],['subject',subj],['from_name','Deco Studio website'],['name',d.name],['email',d.email],['Phone',d.phone||'—'],['I am a',d.role],['Project',d.type],['Location',d.city||'—'],['Message',d.message||'—']].forEach(([k,v])=>fd.append(k,v));
-    b.disabled=true;$('sent').textContent='Sending…';
-    fetch('https://api.web3forms.com/submit',{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(r=>r.json()).then(j=>{if(!j.success)throw 0;$('sent').textContent=`Thanks, ${n}. Your request is in, and we will be in touch soon.`;f.reset()}).catch(()=>{$('sent').textContent=`That did not go through. Please email ${CONTACT_EMAIL} or call (619) 636-4373.`}).finally(()=>{b.disabled=false});return}
-  const body=`Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}\nI am a: ${d.role}\nProject: ${d.type}\nLocation: ${d.city}\n\n${d.message}`;
-  location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-  $('sent').textContent=`Thanks, ${n}. Your email app should open with the details filled in. If it does not, email ${CONTACT_EMAIL} or call (619) 636-4373.`});
+/* Review only. No submissions from this preview. */
+$('form').addEventListener('submit',e=>e.preventDefault());
 }
 </script>
 </body>
