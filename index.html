@@ -483,20 +483,25 @@ form .btn{justify-self:start}
 
 <style>
 footer{background:var(--acc);color:var(--accink);padding:clamp(48px,7vw,96px) max(5vw,18px) calc(28px + env(safe-area-inset-bottom));overflow:hidden}
-.fword{width:min(100%,1180px);aspect-ratio:236/35;margin:0 auto clamp(28px,4vw,56px);background:currentColor;-webkit-mask:url(img/wordmark.svg) center/contain no-repeat;mask:url(img/wordmark.svg) center/contain no-repeat;will-change:transform}
-.fmark{width:clamp(44px,5vw,64px);aspect-ratio:134/150;margin:0 auto clamp(18px,2.5vw,32px);background:currentColor;-webkit-mask:url(img/mark.svg) center/contain no-repeat;mask:url(img/mark.svg) center/contain no-repeat}
-.frow{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:14px}
-.frow a{text-decoration:none}
-.frow i{font-style:normal;font:400 14px "Lucida Grande","Lucida Sans Unicode","Lucida Sans",Geneva,Verdana,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;max-width:1320px;margin:0 auto}
+.flogo{width:min(100%,440px);aspect-ratio:236/213;justify-self:end;background:currentColor;-webkit-mask:url(img/logo.svg) center/contain no-repeat;mask:url(img/logo.svg) center/contain no-repeat;will-change:transform}
+.finfo{display:grid;gap:22px;font-size:15px;line-height:1.6}
+.finfo b{display:block;font:600 clamp(20px,2vw,26px)/1.15 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;margin-bottom:6px}
+.finfo p{margin:0;opacity:.92}
+.finfo a{text-decoration:none}.finfo a:hover{text-decoration:underline;text-underline-offset:4px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 22px;font:500 13px Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;letter-spacing:.06em}
+.fcopy{font-size:13px;opacity:.75}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}.flogo{order:-1;justify-self:start;width:min(78%,320px)}}
 </style>
 <footer>
-  <div class="fmark" aria-hidden="true"></div>
-  <div class="fword" id="fword" role="img" aria-label="Deco Studio"></div>
-  <div class="frow">
-    <i>Art is the business soul</i>
-    <span>Decorative plaster · San Diego, CA · CSLB #1101656</span>
-    <span><a href="tel:+16196364373">(619) 636-4373</a> · <a href="mailto:david@decostudiosd.com">david@decostudiosd.com</a></span>
-    <span>© 2026 Deco Studio</span>
+  <div class="fgrid">
+    <div class="finfo">
+      <div><b>Decorative plaster studio</b><p>San Diego, CA · Projects across Southern California</p><p>CSLB Lic. #1101656 · Licensed, bonded &amp; insured</p></div>
+      <p><a href="tel:+16196364373">(619) 636-4373</a><br><a href="mailto:david@decostudiosd.com">david@decostudiosd.com</a><br><a href="https://www.instagram.com/decostudio.sd">@decostudio.sd</a></p>
+      <nav class="flinks" aria-label="Footer"><a href="#finishes">Finishes</a><a href="#work">Work</a><a href="#services">Services</a><a href="#trade">For the trade</a><a href="#contact">Contact</a></nav>
+      <p class="fcopy">© 2026 Deco Studio</p>
+    </div>
+    <div class="flogo" id="fword" role="img" aria-label="Deco Studio, art is the business soul"></div>
   </div>
 </footer>
 
@@ -661,7 +666,7 @@ function frame(){q=0;const vh=innerHeight;
   /* video expand */
   if(!RM){const vp=pin(vid),e=cl(vp/.55);vbox.style.clipPath=`inset(${((1-e)*12).toFixed(2)}% ${((1-e)*8).toFixed(2)}% round ${((1-e)*6).toFixed(1)}px)`;video.style.transform=`scale(${(1.15-.15*e).toFixed(4)})`}
   /* footer wordmark */
-  if(!RM){const fr=fword.parentElement.getBoundingClientRect(),fp=cl((vh-fr.top)/fr.height);fword.style.transform=`translateX(${((1-fp)*10).toFixed(2)}%)`}
+  if(!RM){const fr=fword.closest('footer').getBoundingClientRect(),fp=cl((vh-fr.top)/fr.height);fword.style.transform=`translateY(${((1-fp)*14).toFixed(2)}%)`}
 }
 const req=()=>{if(!q)q=requestAnimationFrame(frame)};
 addEventListener('scroll',req,{passive:true});
