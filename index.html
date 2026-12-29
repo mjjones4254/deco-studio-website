@@ -8,18 +8,18 @@
 <link rel="canonical" href="https://decostudiosd.com/">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#7d5111">
+<meta name="theme-color" content="#734d19">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://decostudiosd.com/">
 <meta property="og:image" content="https://decostudiosd.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Deco Studio · Hand-troweled plaster, San Diego">
 <meta property="og:description" content="Venetian plaster, tadelakt, Roman clay and microcement for showers, fireplaces, vent hoods and whole interiors.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Deco Studio","url":"https://decostudiosd.com/","telephone":"+1-619-636-4373","email":"david@decostudiosd.com","slogan":"Art is the business soul","address":{"@type":"PostalAddress","addressLocality":"San Diego","addressRegion":"CA","addressCountry":"US"},"areaServed":["Point Loma","La Jolla","Del Mar","Encinitas","Rancho Santa Fe","Carlsbad","Oceanside","San Diego","Southern California"],"knowsAbout":["Venetian plaster","Tadelakt","Marmorino","Roman clay","Microcement","Lime paint","Metallic plaster","Fluted plaster"],"sameAs":["https://www.instagram.com/decostudio.sd","https://www.facebook.com/profile.php?id=61555716312313"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Deco Studio","url":"https://decostudiosd.com/","telephone":"+1-619-636-4373","email":"david@decostudiosd.com","logo":"https://decostudiosd.com/img/logo.png","image":"https://decostudiosd.com/og-image.jpg","slogan":"Art is the business soul","address":{"@type":"PostalAddress","addressLocality":"San Diego","addressRegion":"CA","addressCountry":"US"},"areaServed":["Point Loma","La Jolla","Del Mar","Encinitas","Rancho Santa Fe","Carlsbad","Oceanside","San Diego","Southern California"],"knowsAbout":["Venetian plaster","Tadelakt","Marmorino","Roman clay","Microcement","Lime paint","Metallic plaster","Fluted plaster"],"sameAs":["https://www.instagram.com/decostudio.sd","https://www.facebook.com/profile.php?id=61555716312313"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#15110d);--ink:light-dark(#1c1712,#efe9df);--mute:light-dark(#6a5f53,#ada393);--line:light-dark(#ddd5c9,#342c24);--soft:light-dark(#ece6dd,#1e1914);--acc:light-dark(#7d5111,#cf9a52);--accink:light-dark(#fff,#15110d);--deep:#17120e;--cream:#f3eee6}
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#15110d);--ink:light-dark(#1c1712,#efe9df);--mute:light-dark(#6a5f53,#ada393);--line:light-dark(#ddd5c9,#342c24);--soft:light-dark(#ece6dd,#1e1914);--acc:light-dark(#734d19,#a8864a);--accink:light-dark(#fff,#15110d);--deep:#17120e;--cream:#f3eee6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
@@ -46,8 +46,9 @@ a{color:inherit}
 .nav.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .nav .in{display:flex;align-items:center;gap:30px;height:70px;padding-inline:max(5vw,18px)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 16px Archivo,sans-serif;font-stretch:125%;letter-spacing:.06em;text-transform:uppercase}
-.mark{width:26px;height:30px;background:currentColor;-webkit-mask:url(img/mark.png) center/contain no-repeat;mask:url(img/mark.png) center/contain no-repeat;flex:none}
-.nav.solid .mark{background:var(--acc)}
+.mark{width:26px;height:30px;background:currentColor;-webkit-mask:url(img/mark.svg) center/contain no-repeat;mask:url(img/mark.svg) center/contain no-repeat;flex:none}
+.wm{width:128px;aspect-ratio:236/35;background:currentColor;-webkit-mask:url(img/wordmark.svg) center/contain no-repeat;mask:url(img/wordmark.svg) center/contain no-repeat;flex:none}
+.nav.solid .mark,.nav.solid .wm{background:var(--acc)}
 .nav nav{display:flex;gap:26px;margin-left:auto}
 .nav nav a{text-decoration:none;font:500 13px Archivo,sans-serif;font-stretch:115%;letter-spacing:.07em;text-transform:uppercase;padding:10px 0}
 .nav .btn{min-height:42px;padding:0 18px;font-size:14px}
@@ -56,13 +57,13 @@ a{color:inherit}
 .menu i{display:block;height:1.5px;background:currentColor;margin:6px 0;transition:transform .3s}
 .nav.open .menu i:first-child{transform:translateY(3.75px) rotate(45deg)}.nav.open .menu i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
 @media(max-width:980px){.nav nav{display:none}.menu{display:block}.nav .btn{display:none}
- .nav.open{background:var(--bg);color:var(--ink)}.nav.open .mark{background:var(--acc)}
+ .nav.open{background:var(--bg);color:var(--ink)}.nav.open .mark,.nav.open .wm{background:var(--acc)}
  .nav.open nav{display:flex;flex-direction:column;position:fixed;inset:70px 0 0;background:var(--bg);padding:24px max(5vw,18px);gap:0}
  .nav.open nav a{font-size:clamp(28px,8vw,40px);font-weight:600;padding:12px 0;border-bottom:1px solid var(--line);letter-spacing:0}}
 </style>
 <header class="nav" id="nav">
   <div class="in">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Deco Studio</a>
+    <a class="brand" href="#top" aria-label="Deco Studio home"><span class="mark" aria-hidden="true"></span><span class="wm" aria-hidden="true"></span></a>
     <nav id="links"><a href="#finishes">Finishes</a><a href="#work">Work</a><a href="#services">Services</a><a href="#trade">For the trade</a><a href="#about">Studio</a><a href="#contact">Contact</a></nav>
     <a class="btn" href="#contact">Request an estimate</a>
     <button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
@@ -254,7 +255,7 @@ dialog img{max-height:80svh;width:auto;margin:0 auto;border-radius:2px}
 .tabs button{display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:58px;background:none;border:0;border-top:1px solid #3a3129;color:#8f8474;font:600 clamp(19px,1.8vw,24px) Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;cursor:pointer;padding:6px 0;transition:color .25s}
 .tabs button:last-child{border-bottom:1px solid #3a3129}
 .tabs button[aria-selected=true]{color:var(--cream)}
-.tabs button[aria-selected=true]::after{content:"";width:30px;height:1.5px;background:#cf9a52}
+.tabs button[aria-selected=true]::after{content:"";width:30px;height:1.5px;background:#a8864a}
 .view{position:sticky;top:96px}
 .view canvas{width:100%;aspect-ratio:4/3;border-radius:3px;display:block;background:#cfc7b8;cursor:crosshair;touch-action:pan-y}
 .vinfo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:22px}
@@ -263,7 +264,7 @@ dialog img{max-height:80svh;width:auto;margin:0 auto;border-radius:2px}
 .vinfo dt{font-size:13px;color:#8f8474}
 .vinfo dd{margin:2px 0 14px;font-weight:600}
 .sheen{height:5px;border-radius:3px;background:#3a3129;margin-top:8px;overflow:hidden}
-.sheen i{display:block;height:100%;background:#cf9a52;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.sheen i{display:block;height:100%;background:#a8864a;transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .sheen+span{display:flex;justify-content:space-between;font-size:13px;color:#8f8474;margin-top:4px}
 .fin .note{color:#8f8474}
 @media(max-width:860px){.fin .wrap{grid-template-columns:minmax(0,1fr)}.view{position:static}.tabs{flex-direction:row;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding-bottom:4px}.tabs button{flex:none;border:1px solid #3a3129!important;border-radius:999px;padding:0 18px;font-size:14px;min-height:44px;scroll-snap-align:start}.tabs button[aria-selected=true]{background:var(--cream);color:var(--deep)}.tabs button::after{display:none!important}.vinfo{grid-template-columns:minmax(0,1fr)}}
@@ -385,11 +386,11 @@ html.rm .vid{height:auto}html.rm .vid .stg{position:relative}html.rm .vbox{clip-
 .about p{color:#c9bfaf}
 .creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .creds span{border:1px solid #4d4237;border-radius:999px;padding:8px 14px;font-size:13px}
-.coast h3{font:600 13px Archivo,sans-serif;font-stretch:115%;letter-spacing:.08em;color:#cf9a52;margin-bottom:14px}
+.coast h3{font:600 13px Archivo,sans-serif;font-stretch:115%;letter-spacing:.08em;color:#a8864a;margin-bottom:14px}
 .coast ol{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
-.coast ol::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1.5px;background:linear-gradient(#cf9a52,#4d4237)}
+.coast ol::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1.5px;background:linear-gradient(#a8864a,#4d4237)}
 .coast li{position:relative;padding:7px 0;font:600 19px Archivo,sans-serif;font-stretch:112%;text-transform:uppercase}
-.coast li::before{content:"";position:absolute;left:-26px;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--deep);border:1.5px solid #cf9a52}
+.coast li::before{content:"";position:absolute;left:-26px;top:50%;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--deep);border:1.5px solid #a8864a}
 .coast li.in{padding-left:22px}
 @media(max-width:980px){.about .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about .ph{grid-row:span 2}}
 @media(max-width:620px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about .ph{grid-row:auto;aspect-ratio:4/3}}
@@ -482,13 +483,15 @@ form .btn{justify-self:start}
 
 <style>
 footer{background:var(--acc);color:var(--accink);padding:clamp(48px,7vw,96px) max(5vw,18px) calc(28px + env(safe-area-inset-bottom));overflow:hidden}
-.fword{font:700 9.6vw/0.85 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.03em;white-space:nowrap;margin:0 0 clamp(28px,4vw,56px);text-align:center;will-change:transform}
+.fword{width:min(100%,1180px);aspect-ratio:236/35;margin:0 auto clamp(28px,4vw,56px);background:currentColor;-webkit-mask:url(img/wordmark.svg) center/contain no-repeat;mask:url(img/wordmark.svg) center/contain no-repeat;will-change:transform}
+.fmark{width:clamp(44px,5vw,64px);aspect-ratio:134/150;margin:0 auto clamp(18px,2.5vw,32px);background:currentColor;-webkit-mask:url(img/mark.svg) center/contain no-repeat;mask:url(img/mark.svg) center/contain no-repeat}
 .frow{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:14px}
 .frow a{text-decoration:none}
-.frow i{font-style:normal;font:600 14px Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;letter-spacing:.06em}
+.frow i{font-style:normal;font:400 14px "Lucida Grande","Lucida Sans Unicode","Lucida Sans",Geneva,Verdana,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 </style>
 <footer>
-  <p class="fword" id="fword" aria-hidden="true">Deco Studio</p>
+  <div class="fmark" aria-hidden="true"></div>
+  <div class="fword" id="fword" role="img" aria-label="Deco Studio"></div>
   <div class="frow">
     <i>Art is the business soul</i>
     <span>Decorative plaster · San Diego, CA · CSLB #1101656</span>
