@@ -323,7 +323,7 @@ body:has(dialog[open]){overflow:hidden}
 .slist li img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;display:none}
 .peek{position:fixed;left:0;top:0;width:max-content;border-radius:3px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .3s,transform .4s}
 .peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
-.peek img{max-width:360px;max-height:min(320px,90vh)}
+.peek img{max-width:min(360px,30vw);max-height:min(320px,90vh)}
 @media(max-width:900px){.slist{grid-template-columns:minmax(0,1fr)}.slist li img{display:block}.peek{display:none}}
 </style>
 <section class="band svc" id="services">
@@ -767,16 +767,23 @@ const S=[
  ]]
 ];
 $('slist').innerHTML=S.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,im,alt=''])=>`<li${im?` data-img="${im}"`:''}>${im?`<img src="img/${im}.webp" alt="${esc(alt)}" loading="lazy">`:''}${n}</li>`).join('')}</ul></div>`).join('');
-const pk=$('peek'),pki=$('peekimg');let mx=0,my=0,tx=0,ty=0,pr=0;
-$('slist').addEventListener('pointerover',e=>{const l=e.target.closest('li[data-img]');if(l){pki.src='img/'+l.dataset.img+'.webp';pk.classList.add('on')}else pk.classList.remove('on')});
-$('slist').addEventListener('pointerleave',()=>pk.classList.remove('on'));
-addEventListener('pointermove',e=>{
+const pk=$('peek'),pki=$('peekimg'),slist=$('slist');
+function placePreview(e){
   const edge=Math.min(172,innerHeight/2);
-  mx=e.clientX+(e.clientX+396>innerWidth?-204:204);
-  my=Math.max(edge,Math.min(innerHeight-edge,e.clientY));
-  if(!pr)pr=requestAnimationFrame(follow)
+  pk.style.top=Math.max(edge,Math.min(innerHeight-edge,e.clientY))+'px'
+}
+slist.addEventListener('pointerover',e=>{
+  const row=e.target.closest('li[data-img]');
+  if(!row||innerWidth<=900){pk.classList.remove('on');return}
+  const {left,right}=row.getBoundingClientRect();
+  const offset=Math.min(180,innerWidth*.15)+14;
+  pk.style.left=(right+2*offset<=innerWidth?right+offset:left-offset)+'px';
+  placePreview(e);
+  pki.src='img/'+row.dataset.img+'.webp';
+  pk.classList.add('on')
 });
-function follow(){const k=RM?1:.16;tx+=(mx-tx)*k;ty+=(my-ty)*k;pk.style.left=tx+'px';pk.style.top=ty+'px';pr=Math.abs(mx-tx)+Math.abs(my-ty)>.5?requestAnimationFrame(follow):0}
+slist.addEventListener('pointermove',placePreview);
+slist.addEventListener('pointerleave',()=>pk.classList.remove('on'));
 
 /* takeoff */
 const T=[['A','Shower walls','Tadelakt',186],['B','Fireplace surround','Fluted plaster',64],['C','Vent hood','Marmorino',38],['D','Entry arch','Roman clay',142]];
