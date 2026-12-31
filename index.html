@@ -298,7 +298,7 @@ body:has(dialog[open]){overflow:hidden}
   <div class="wrap">
     <div class="collage">
       <figure class="c1"><img data-par="-8" src="img/primary-bath.webp" loading="lazy" width="1350" height="1800" alt="Primary bathroom with lime plaster walls and a freestanding tub"></figure>
-      <figure class="c2"><img data-par="10" src="img/roman-clay.webp" loading="lazy" width="1350" height="1800" alt="Roman clay feature wall in a dining room"></figure>
+      <figure class="c2"><img src="img/studio-trowel.webp" loading="lazy" width="1200" height="1600" style="object-position:50% 28%" alt="David Reyes smoothing the edge of a curved plaster piece with a trowel"></figure>
       <figure class="c3"><img data-par="16" src="img/tree-relief.webp" loading="lazy" width="1080" height="1080" alt="Tree of life relief carved in gilded plaster"></figure>
     </div>
     <div>
@@ -746,10 +746,10 @@ player.addEventListener('click',e=>{if(e.target===player)player.close()});
 player.addEventListener('close',()=>screenBox.replaceChildren());
 
 /* services */
-const S=[['Residential',[['Showers & full baths','malibu-shower'],['Fireplaces','fluted-fireplace'],['Kitchen vent hoods'],['Whole-home interiors','portola-bedroom'],['Exterior plaster','exterior-floor']]],
+const S=[['Residential',[['Showers & full baths','sunlit-shower','Sunlight across a hand-finished plaster shower wall'],['Fireplaces','arched-fireplace','White arched plaster fireplace with a raised hearth beside a tall window'],['Kitchen vent hoods'],['Whole-home interiors','portola-bedroom'],['Exterior plaster','exterior-floor']]],
  ['Commercial',[['Cocktail bars','niches'],['Clothing stores','bar-front'],['Breweries'],['Restaurants & hospitality','commercial-interior']]],
  ['Decorative objects',[['Furniture'],['Plaster pots','trailing-planter'],['Relief art','tree-relief']]]];
-$('slist').innerHTML=S.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,im])=>`<li${im?` data-img="${im}"`:''}>${im?`<img src="img/${im}.webp" alt="" loading="lazy">`:''}${n}</li>`).join('')}</ul></div>`).join('');
+$('slist').innerHTML=S.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,im,alt=''])=>`<li${im?` data-img="${im}"`:''}>${im?`<img src="img/${im}.webp" alt="${esc(alt)}" loading="lazy">`:''}${n}</li>`).join('')}</ul></div>`).join('');
 const pk=$('peek'),pki=$('peekimg');let mx=0,my=0,tx=0,ty=0,pr=0;
 $('slist').addEventListener('pointerover',e=>{const l=e.target.closest('li[data-img]');if(l){pki.src='img/'+l.dataset.img+'.webp';pk.classList.add('on')}else pk.classList.remove('on')});
 $('slist').addEventListener('pointerleave',()=>pk.classList.remove('on'));
