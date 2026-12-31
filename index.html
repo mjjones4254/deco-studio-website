@@ -99,14 +99,14 @@ a{color:inherit}
   <div class="stage" id="hstage">
     <figure class="hl"><img src="img/fluted-fireplace.webp" width="1201" height="2200" alt="Floor-to-ceiling fluted plaster fireplace surround" style="object-position:50% 40%" fetchpriority="high"></figure>
     <figure class="hl"><img src="img/malibu-shower.webp" width="1440" height="1800" alt="Seamless plaster shower with a teak bench and a recessed niche"></figure>
-    <figure class="hl"><img src="img/fireplace-living.webp" width="1440" height="1920" alt="Living room with a Venetian plaster fireplace wall" style="object-position:50% 45%"></figure>
+    <figure class="hl"><img src="img/fireplace-living.webp" width="1440" height="1920" alt="Mandala above a fireplace on a hand-finished plaster wall" style="object-position:50% 42%"></figure>
     <p class="trust">CSLB Lic. #1101656 · Licensed, bonded &amp; insured</p>
     <span class="pill hpill" id="hpill">Fluted plaster</span>
     <div class="dots" id="hdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <div class="hcopy">
       <h1><span><b>Hand-troweled</b></span><span><b>plaster for the</b></span><span><b>San Diego coast</b></span></h1>
       <div class="hside">
-        <p>Venetian plaster, tadelakt, Roman clay and microcement for showers, fireplaces, vent hoods and whole interiors, applied by hand across Southern California from our San Diego studio.</p>
+        <p id="hero-description">Venetian plaster, tadelakt, Roman clay and microcement for showers, fireplaces, vent hoods and whole interiors, applied by hand across Southern California from our San Diego studio.</p>
         <div class="row"><a class="btn" href="#contact">Request an estimate</a><a class="btn line" href="#trade">Send plans</a></div>
       </div>
     </div>
@@ -148,6 +148,20 @@ a{color:inherit}
 .fcap p{margin:0;max-width:360px;font-size:15px;color:rgb(255 255 255/.88)}
 .fp::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgb(14 10 7/.62));pointer-events:none}
 .fp .dots{z-index:3}
+.fp[id]{scroll-margin-top:-70px}
+.fp .pill,.hpill{background:rgb(14 10 7/.23);max-width:calc(100% - 68px);white-space:normal;text-align:center}
+#artistic-plaster-designs .fcap h3{max-width:16ch;text-wrap:balance}
+#artistic-plaster-designs .pill,#sculpted-plaster .pill{top:19%}
+.stage.artistic .hpill{top:22%}
+@media(min-aspect-ratio:11/10){
+  /* Keep the full figure visible when the screen is wider than the portrait. */
+  #sculpted-plaster .fpi{left:auto;width:min(58vw,104svh);overflow:hidden}
+  #sculpted-plaster .fcap{right:calc(min(58vw,104svh) + 4vw);bottom:12svh;display:grid;gap:24px}
+  #sculpted-plaster .fcap h3{font-size:clamp(28px,4.5vw,72px);max-width:10ch}
+  #sculpted-plaster .pill{left:max(5vw,18px);transform:none;top:max(96px,18svh)}
+  #sculpted-plaster::after{background:none}
+}
+@media(max-height:520px){.fp .pill,.stage.artistic .hpill{display:none}}
 .fhead{position:absolute;z-index:3;top:calc(96px + env(safe-area-inset-top));left:max(5vw,18px);color:#fff;font:500 12px Archivo,sans-serif;font-stretch:115%;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 </style>
 <section class="fstack" id="finishes" aria-label="Signature finishes"></section>
@@ -583,14 +597,17 @@ menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.set
 $('links').addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false);document.body.style.overflow=''}});
 
 /* finish stack */
+const artisticTitle='Artistic Plaster Designs';
+const artisticDescription='Thoughtfully selected finishes that speak to personal style and the character of your space.';
 const FS=[
  ['fluted-fireplace','Fluted plaster','Hand-raked flutes that turn a fireplace or wall into soft vertical light.','50% 45%'],
  ['shower','Tadelakt & microcement','Seamless, water-shedding walls and floors for showers and baths.','50% 55%'],
- ['fireplace-living','Venetian plaster','Burnished lime and marble with movement like stone.','50% 40%'],
+ ['fireplace-living',artisticTitle,artisticDescription,'50% 42%','Mandala centered above a fireplace on a mottled plaster wall'],
  ['roman-clay','Roman clay','Matte, cloudy color for bedrooms, living rooms and ceilings.','50% 50%'],
- ['arches','Sculpted plaster','Arches, niches and curves formed and finished in one material.','50% 50%'],
- ['bar-front','Commercial','Bars, retail and hospitality spaces with a finish guests touch.','50% 50%']];
-$('finishes').innerHTML=FS.map(([f,t,d,pos],i)=>`<article class="fp"><div class="fpi"><img src="img/${f}.webp" alt="${t}: ${d}" style="object-position:${pos}" loading="${i<2?'eager':'lazy'}"><div class="shade"></div></div>${i===0?'<p class="fhead">Signature finishes</p>':''}<span class="pill">${t}</span><div class="dots" aria-hidden="true">${FS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="fcap"><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+ ['lime-doors','Lime paint','Soft brushwork brings subtle changes in tone to walls, ceilings and closet doors.','48% 54%','Lime-painted closet doors with a warm, softly mottled finish and dark knobs'],
+ ['relief-fireplace','Sculpted plaster','Arches, niches and curves formed and finished in one material.','50% 44%','A woman framed by leafy branches in a sculpted plaster relief at Hotel Laguna in Laguna Beach'],
+ ['niches','Commercial','Bars, retail and hospitality spaces with a finish guests touch.','68% 49%','Rounded plaster niches beside a tall gridded window and curved bar seating']];
+$('finishes').innerHTML=FS.map(([f,t,d,pos,alt],i)=>`<article class="fp" id="${t.toLowerCase().replace(/[^a-z]+/g,'-')}"><div class="fpi"><img src="img/${f}.webp" alt="${esc(alt||t+': '+d)}" style="object-position:${pos}" loading="${i<2?'eager':'lazy'}"><div class="shade"></div></div>${i===0?'<p class="fhead">Signature finishes</p>':''}<span class="pill">${t}</span><div class="dots" aria-hidden="true">${FS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="fcap"><h3>${t}</h3><p>${d}</p></div></article>`).join('');
 const fps=[...document.querySelectorAll('.fp')];
 
 /* statement words */
@@ -800,7 +817,8 @@ const vIO=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!RM)video.play(
 
 /* scroll engine */
 const hstage=$('hstage'),hero=$('top'),hl=[...hstage.querySelectorAll('.hl')],hlImg=hl.map(f=>f.firstElementChild),hpill=$('hpill'),hdots=[...$('hdots').children];
-const HL=['Fluted plaster','Tadelakt shower','Venetian plaster'];let hIdx=0;
+const HL=['Fluted plaster','Tadelakt shower',artisticTitle];let hIdx=0;
+const heroDescription=$('hero-description'),defaultDescription=heroDescription.textContent;
 const pars=[...document.querySelectorAll('[data-par]')],vbox=$('vbox'),vid=$('process'),fword=$('fword'),prog=$('prog');
 function pin(el){const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
 function view(el){const r=el.getBoundingClientRect();return cl((innerHeight-r.top)/(innerHeight+r.height))}
@@ -813,7 +831,13 @@ function frame(){q=0;const vh=innerHeight;
     const t2=cl((p-.12)/.3),t3=cl((p-.52)/.3);
     hl[1].style.clipPath=`inset(${(1-t2)*100}% 0 0 0)`;hl[2].style.clipPath=`inset(${(1-t3)*100}% 0 0 0)`;
     [-.25,.12,.52].forEach((s,i)=>hlImg[i].style.transform=`scale(${(1.14-.14*cl((p-s)/.5)).toFixed(4)})`);
-    const ni=p>.67?2:p>.27?1:0;if(ni!==hIdx){hIdx=ni;hpill.textContent=HL[ni];hdots.forEach((d,i)=>d.classList.toggle('on',i===ni))}
+    const ni=p>.67?2:p>.27?1:0;
+    if(ni!==hIdx){
+      hIdx=ni;hpill.textContent=HL[ni];
+      hstage.classList.toggle('artistic',ni===2);
+      heroDescription.textContent=ni===2?artisticDescription:defaultDescription;
+      hdots.forEach((d,i)=>d.classList.toggle('on',i===ni));
+    }
   }
   /* statement */
   const r=big.getBoundingClientRect(),sp=cl((vh*.88-r.top)/(r.height+vh*.3)),lit=Math.round(sp*words.length);
