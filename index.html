@@ -98,7 +98,7 @@ a{color:inherit}
 <section class="hero" id="top">
   <div class="stage" id="hstage">
     <figure class="hl"><img src="img/fluted-fireplace.webp" width="1201" height="2200" alt="Floor-to-ceiling fluted plaster fireplace surround" style="object-position:50% 40%" fetchpriority="high"></figure>
-    <figure class="hl"><img src="img/malibu-shower.webp" width="1440" height="1800" alt="Seamless plaster shower with a teak bench and a recessed niche"></figure>
+    <figure class="hl"><img src="img/malibu-shower.webp" width="1440" height="1800" alt="Seamless microcement shower with a wood bench and a recessed niche"></figure>
     <figure class="hl"><img src="img/fireplace-living.webp" width="1440" height="1920" alt="Mandala above a fireplace on a hand-finished plaster wall" style="object-position:50% 42%"></figure>
     <p class="trust">CSLB Lic. #1101656 · Licensed, bonded &amp; insured</p>
     <span class="pill hpill" id="hpill">Fluted plaster</span>
@@ -604,7 +604,6 @@ const FS=[
  ['fluted-fireplace','Fluted plaster','Hand-raked flutes that turn a fireplace or wall into soft vertical light.','50% 45%'],
  ['shower','Tadelakt & microcement','Seamless, water-shedding walls and floors for showers and baths.','50% 55%'],
  ['fireplace-living',artisticTitle,artisticDescription,'50% 42%','Mandala centered above a fireplace on a mottled plaster wall'],
- ['roman-clay','Roman clay','Matte, cloudy color for bedrooms, living rooms and ceilings.','50% 50%'],
  ['lime-doors','Lime paint','Soft brushwork brings subtle changes in tone to walls, ceilings and closet doors.','48% 54%','Lime-painted closet doors with a warm, softly mottled finish and dark knobs'],
  ['relief-fireplace','Sculpted plaster','Arches, niches and curves formed and finished in one material.','50% 44%','A woman framed by leafy branches in a sculpted plaster relief at Hotel Laguna in Laguna Beach'],
  ['niches','Commercial','Bars, retail and hospitality spaces with a finish guests touch.','48% 49%','Rounded plaster niches beside a tall gridded window and curved bar seating']];
@@ -619,20 +618,19 @@ const words=[...big.children];
 /* horizontal reel */
 const G=[
   ["fluted-fireplace","Fluted fireplace","Fireplaces"],
-  ["malibu-shower","Malibu shower","Showers & baths"],
+  ["malibu-shower","Malibu shower","Showers & baths","Microcement shower with a wood bench and a recessed niche"],
   ["wave-relief","Wave relief","Sculpted plaster","Curving relief wall with fine combed lines beneath a ribbon of light"],
-  ["arches","Entry arches","Sculpted plaster"],
+  ["arches","Entry arches","Commercial","Rounded plaster arches at a commercial entrance"],
   ["fireplace-living","Venetian fireplace wall","Fireplaces"],
-  ["bar-front","Bar front with inset logo","Commercial"],
+  ["bar-front","Checkout counter with inset logo","Commercial","Vuori checkout counter with an inset circular logo and a recessed border"],
   ["arched-fireplace","Arched fireplace","Fireplaces","White plaster arch framing a black firebox above a continuous raised hearth"],
   ["primary-bath","Primary bath","Showers & baths"],
-  ["relief-fireplace","Sculpted relief fireplace","Art & relief"],
-  ["niches","Niches and built-ins","Sculpted plaster"],
-  ["warm-plaster","Warm plaster interior","Walls & ceilings","Warm hand-troweled plaster meeting dark wood trim and a curved corner"],
+  ["relief-fireplace","Sculpted relief","Hotel","Sculpted plaster relief of a woman among leafy branches at Hotel Laguna in Laguna Beach"],
+  ["niches","Niches and built-ins","Commercial","Rounded plaster niches beside a tall window and curved seating"],
+  ["warm-plaster","Clay plaster interior","Walls & ceilings","Warm clay plaster walls with dark window trim and hanging ring lights"],
   ["commercial-interior","Hospitality interior","Commercial"],
-  ["venetian-texture","Textured Venetian wall","Walls"],
-  ["silver-chula-vista","Silver plaster, Chula Vista","Walls"],
-  ["curved-wall","Curved shower wall","Showers & baths"],
+  ["venetian-texture","Artistic Plaster Design","Walls","Textured gray plaster wall behind a wooden chair"],
+  ["silver-chula-vista","Silver plaster, Chula Vista","Showers & baths","Detail of the silver plaster bathroom finish in Chula Vista"],
   ["portola-bedroom","Lime paint bedroom","Walls & ceilings"],
   ["lime-doors","Lime-painted closet doors","Walls & ceilings"],
   ["tree-relief","Tree of life relief","Art & relief"],
@@ -640,20 +638,7 @@ const G=[
   ["shower","Shower niche","Showers & baths","Recessed niche and rainfall shower head in a seamless gray plaster shower"],
   ["lime-ceiling","Lime-painted ceiling","Walls & ceilings","Mottled gray lime paint on a ceiling above tall windows"],
   ["roman-clay","Roman clay wall","Walls","Natural light falling across a Roman clay dining room wall"],
-  ["paired-vessels","Two plaster vessels","Decorative objects","Charcoal and sand-colored cylindrical vessels beside two hand tools"],
-  ["layered-frame","Stepped frame","Art & relief","Layers of pale bevelled molding surrounding a photograph of an arched passage"],
-  ["gold-arc","Gold arc","Art & relief","A sweeping gold line between two fields of cream and warm taupe"],
-  ["trailing-planter","Trailing planter","Decorative objects","Trailing vines spilling over a pale cylindrical plaster pot"],
-  ["bronze-panel","Bronze tones","Art & relief","Dark textured panel with a cloud of warm bronze color across the surface"],
-  ["charcoal-frame","Charcoal frame","Art & relief","Textured charcoal frame around a black and white street photograph"],
-  ["sand-vessel","Tall vessel","Decorative objects","Tall sand-colored cylinder with a finely textured finish"],
-  ["gold-circle","Gold circle","Art & relief","Gold circle and fine drips across a dark textured panel"],
-  ["pale-frame","Ivory frame","Art & relief","Matte ivory surround framing an abstract work in deep teal and brown"],
-  ["rimmed-planter","Rimmed planter","Decorative objects","Green leaves above a light tapered pot with a raised rim"],
-  ["dark-relief","Framed relief","Art & relief","Raised dark relief set against a white mat inside a wood frame"],
-  ["blue-frame","Blue frame","Art & relief","Long blue frame surrounding a coastal photograph"],
-  ["charcoal-vessel","Charcoal vessel","Decorative objects","Low dark vessel with a textured exterior and a pale interior"],
-  ["smoke-frame","Smoky frame","Art & relief","Smoky gray frame around a black and amber abstract piece"]
+  ["trailing-planter","Trailing planter","Decorative objects","Trailing vines spilling over a pale cylindrical plaster pot"]
 ];
 const boards=[
   ["sample-pearl","Pearl gray","Sample boards","Pale gray plaster sample with a softly rounded corner"],
@@ -672,7 +657,7 @@ for(const c of new Set(G.map(item=>item[2])))category.add(new Option(c,c));
 function showProjects(){
   projects=G.filter(([, ,c])=>!category.value||category.value===c);
   track.innerHTML=projects.map(([f,t,c,alt=t],i)=>{
-    const object=c==='Decorative objects'||c==='Art & relief';
+    const object=c==='Decorative objects'||c==='Art & relief'||f==='relief-fireplace'||f==='bar-front';
     return `<button class="card${object?' object':''}" data-i="${i}"><div class="ph"><img src="img/${f}.webp" loading="lazy" draggable="false" alt="${esc(alt)}"></div><h3>${esc(t)}</h3><span>${esc(c)}</span></button>`;
   }).join('');
   cards=[...track.children];
@@ -751,9 +736,9 @@ player.addEventListener('click',e=>{if(e.target===player)player.close()});
 player.addEventListener('close',()=>screenBox.replaceChildren());
 
 /* services */
-const S=[['Residential',[['Showers & full baths','malibu-shower'],['Fireplaces','relief-fireplace'],['Kitchen vent hoods'],['Whole-home interiors','portola-bedroom'],['Exterior plaster','exterior-floor']]],
- ['Commercial',[['Cocktail bars','bar-front'],['Clothing stores'],['Breweries'],['Restaurants & hospitality','commercial-interior']]],
- ['Decorative objects',[['Furniture'],['Plaster pots','paired-vessels'],['Relief art','tree-relief']]]];
+const S=[['Residential',[['Showers & full baths','malibu-shower'],['Fireplaces','fluted-fireplace'],['Kitchen vent hoods'],['Whole-home interiors','portola-bedroom'],['Exterior plaster','exterior-floor']]],
+ ['Commercial',[['Cocktail bars','niches'],['Clothing stores','bar-front'],['Breweries'],['Restaurants & hospitality','commercial-interior']]],
+ ['Decorative objects',[['Furniture'],['Plaster pots','trailing-planter'],['Relief art','tree-relief']]]];
 $('slist').innerHTML=S.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,im])=>`<li${im?` data-img="${im}"`:''}>${im?`<img src="img/${im}.webp" alt="" loading="lazy">`:''}${n}</li>`).join('')}</ul></div>`).join('');
 const pk=$('peek'),pki=$('peekimg');let mx=0,my=0,tx=0,ty=0,pr=0;
 $('slist').addEventListener('pointerover',e=>{const l=e.target.closest('li[data-img]');if(l){pki.src='img/'+l.dataset.img+'.webp';pk.classList.add('on')}else pk.classList.remove('on')});
@@ -818,7 +803,7 @@ const vIO=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!RM)video.play(
 
 /* scroll engine */
 const hstage=$('hstage'),hero=$('top'),hl=[...hstage.querySelectorAll('.hl')],hlImg=hl.map(f=>f.firstElementChild),hpill=$('hpill'),hdots=[...$('hdots').children];
-const HL=['Fluted plaster','Tadelakt shower',artisticTitle];let hIdx=0;
+const HL=['Fluted plaster','Microcement shower',artisticTitle];let hIdx=0;
 const heroDescription=$('hero-description'),defaultDescription=heroDescription.textContent;
 const pars=[...document.querySelectorAll('[data-par]')],vbox=$('vbox'),vid=$('process'),fword=$('fword'),prog=$('prog');
 function pin(el){const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
