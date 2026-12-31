@@ -155,23 +155,29 @@ a{color:inherit}
 .stage.artistic .hpill{top:22%}
 @media(min-aspect-ratio:11/10){
   #artistic-plaster-designs + .fp .pill,.stage.artistic .hpill{left:max(5vw,18px);transform:none;top:max(98px,17svh)}
-  /* Keep the portrait photos clear of their captions on wide screens. */
-  #sculpted-plaster + .fp{--photo-width:min(58vw,104svh)}
-  #commercial + .fp{--photo-width:min(55vw,92svh)}
-  :is(#sculpted-plaster,#commercial) + .fp .fpi{left:auto;width:var(--photo-width);overflow:hidden}
-  :is(#sculpted-plaster,#commercial) + .fp .fcap{right:calc(var(--photo-width) + 4vw);bottom:12svh;display:grid;gap:24px}
-  :is(#sculpted-plaster,#commercial) + .fp .fcap h3{font-size:clamp(28px,4.5vw,72px);max-width:10ch}
-  :is(#sculpted-plaster,#commercial) + .fp .pill{left:max(5vw,18px);transform:none;top:max(96px,18svh)}
-  :is(#sculpted-plaster,#commercial) + .fp::after{background:none}
+  #sculpted-plaster + .fp .fpi{left:auto;width:min(58vw,104svh);overflow:hidden}
+  #sculpted-plaster + .fp .fcap{right:calc(min(58vw,104svh) + 4vw);bottom:12svh;display:grid;gap:24px}
+  #sculpted-plaster + .fp .fcap h3{font-size:clamp(28px,4.5vw,72px);max-width:10ch}
+  #sculpted-plaster + .fp .pill{left:max(5vw,18px);transform:none;top:max(96px,18svh)}
+  #sculpted-plaster + .fp::after{background:none}
 }
-@media not all and (min-aspect-ratio:11/10){
-  /* Place the caption below the banquette, leaving the entire seat visible. */
+/* Keep the seating in view and crop out the equipment at the right edge. */
+#commercial + .fp .fpi img{width:min(134%,100svh);max-width:none}
+@media(min-aspect-ratio:4/5){
+  #commercial + .fp{--photo-width:min(55vw,74svh)}
+  #commercial + .fp .fpi{left:auto;width:var(--photo-width);overflow:hidden}
+  #commercial + .fp .fcap{right:calc(var(--photo-width) + 4vw);bottom:12svh;display:grid;gap:24px}
+  #commercial + .fp .fcap h3{font-size:min(4.2vw,72px)}
+  #commercial + .fp .pill{left:max(5vw,18px);transform:none;top:max(96px,18svh)}
+}
+@media not all and (min-aspect-ratio:4/5){
   #commercial + .fp{display:grid;grid-template-rows:minmax(0,1fr) auto}
   #commercial + .fp .fpi{position:relative;overflow:hidden}
   #commercial + .fp .fcap{position:static;display:grid;gap:10px;padding:clamp(16px,3svh,32px) max(5vw,18px) max(24px,4svh)}
   #commercial + .fp .fcap p{max-width:48ch}
-  #commercial + .fp::after,#commercial + .fp .pill{display:none}
+  #commercial + .fp .pill{display:none}
 }
+#commercial + .fp::after{background:none}
 @media(max-height:520px){.fp .pill,.stage.artistic .hpill{display:none}}
 .fhead{position:absolute;z-index:3;top:calc(96px + env(safe-area-inset-top));left:max(5vw,18px);color:#fff;font:500 12px Archivo,sans-serif;font-stretch:115%;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 </style>
@@ -616,7 +622,7 @@ const FS=[
  ['fireplace-living',artisticTitle,artisticDescription,'50% 42%','Mandala centered above a fireplace on a mottled plaster wall'],
  ['lime-doors','Lime paint','Soft brushwork brings subtle changes in tone to walls, ceilings and closet doors.','48% 54%','Lime-painted closet doors with a warm, softly mottled finish and dark knobs'],
  ['relief-fireplace','Sculpted plaster','Arches, niches and curves formed and finished in one material.','50% 44%','A woman framed by leafy branches in a sculpted plaster relief at Hotel Laguna in Laguna Beach'],
- ['commercial-interior','Commercial','Bars, retail and hospitality spaces with a finish guests touch.','38% 100%','Curved plaster ceiling above tall grid windows and banquette seating in a hospitality space']];
+ ['commercial-interior','Commercial','Bars, retail and hospitality spaces with a finish guests touch.','0% 97%','Curved plaster ceiling above tall grid windows and banquette seating in a hospitality space']];
 $('finishes').innerHTML=FS.map(([f,t,d,pos,alt],i)=>`<span class="finish-anchor" aria-hidden="true" id="${t.toLowerCase().replace(/[^a-z]+/g,'-')}"></span><article class="fp"><div class="fpi"><img src="img/${f}.webp" alt="${esc(alt||t+': '+d)}" style="object-position:${pos}" loading="${i<2?'eager':'lazy'}"><div class="shade"></div></div>${i===0?'<p class="fhead">Signature finishes</p>':''}<span class="pill">${t}</span><div class="dots" aria-hidden="true">${FS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="fcap"><h3>${t}</h3><p>${d}</p></div></article>`).join('');
 const fps=[...document.querySelectorAll('.fp')];
 
