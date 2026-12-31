@@ -148,18 +148,19 @@ a{color:inherit}
 .fcap p{margin:0;max-width:360px;font-size:15px;color:rgb(255 255 255/.88)}
 .fp::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgb(14 10 7/.62));pointer-events:none}
 .fp .dots{z-index:3}
-.fp[id]{scroll-margin-top:-70px}
-.fp .pill,.hpill{background:rgb(14 10 7/.23);max-width:calc(100% - 68px);white-space:normal;text-align:center}
-#artistic-plaster-designs .fcap h3{max-width:16ch;text-wrap:balance}
-#artistic-plaster-designs .pill,#sculpted-plaster .pill{top:19%}
+.finish-anchor{display:block;position:relative;height:0;scroll-margin-top:-70px}
+.fp .pill,.hpill{width:max-content;background:rgb(14 10 7/.35);max-width:calc(100% - 68px);white-space:normal;text-align:center}
+#artistic-plaster-designs + .fp .fcap h3{max-width:16ch;text-wrap:balance}
+#artistic-plaster-designs + .fp .pill,#sculpted-plaster + .fp .pill{top:19%}
 .stage.artistic .hpill{top:22%}
 @media(min-aspect-ratio:11/10){
+  #artistic-plaster-designs + .fp .pill,.stage.artistic .hpill{left:max(5vw,18px);transform:none;top:max(98px,17svh)}
   /* Keep the full figure visible when the screen is wider than the portrait. */
-  #sculpted-plaster .fpi{left:auto;width:min(58vw,104svh);overflow:hidden}
-  #sculpted-plaster .fcap{right:calc(min(58vw,104svh) + 4vw);bottom:12svh;display:grid;gap:24px}
-  #sculpted-plaster .fcap h3{font-size:clamp(28px,4.5vw,72px);max-width:10ch}
-  #sculpted-plaster .pill{left:max(5vw,18px);transform:none;top:max(96px,18svh)}
-  #sculpted-plaster::after{background:none}
+  #sculpted-plaster + .fp .fpi{left:auto;width:min(58vw,104svh);overflow:hidden}
+  #sculpted-plaster + .fp .fcap{right:calc(min(58vw,104svh) + 4vw);bottom:12svh;display:grid;gap:24px}
+  #sculpted-plaster + .fp .fcap h3{font-size:clamp(28px,4.5vw,72px);max-width:10ch}
+  #sculpted-plaster + .fp .pill{left:max(5vw,18px);transform:none;top:max(96px,18svh)}
+  #sculpted-plaster + .fp::after{background:none}
 }
 @media(max-height:520px){.fp .pill,.stage.artistic .hpill{display:none}}
 .fhead{position:absolute;z-index:3;top:calc(96px + env(safe-area-inset-top));left:max(5vw,18px);color:#fff;font:500 12px Archivo,sans-serif;font-stretch:115%;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
@@ -606,8 +607,8 @@ const FS=[
  ['roman-clay','Roman clay','Matte, cloudy color for bedrooms, living rooms and ceilings.','50% 50%'],
  ['lime-doors','Lime paint','Soft brushwork brings subtle changes in tone to walls, ceilings and closet doors.','48% 54%','Lime-painted closet doors with a warm, softly mottled finish and dark knobs'],
  ['relief-fireplace','Sculpted plaster','Arches, niches and curves formed and finished in one material.','50% 44%','A woman framed by leafy branches in a sculpted plaster relief at Hotel Laguna in Laguna Beach'],
- ['niches','Commercial','Bars, retail and hospitality spaces with a finish guests touch.','68% 49%','Rounded plaster niches beside a tall gridded window and curved bar seating']];
-$('finishes').innerHTML=FS.map(([f,t,d,pos,alt],i)=>`<article class="fp" id="${t.toLowerCase().replace(/[^a-z]+/g,'-')}"><div class="fpi"><img src="img/${f}.webp" alt="${esc(alt||t+': '+d)}" style="object-position:${pos}" loading="${i<2?'eager':'lazy'}"><div class="shade"></div></div>${i===0?'<p class="fhead">Signature finishes</p>':''}<span class="pill">${t}</span><div class="dots" aria-hidden="true">${FS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="fcap"><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+ ['niches','Commercial','Bars, retail and hospitality spaces with a finish guests touch.','48% 49%','Rounded plaster niches beside a tall gridded window and curved bar seating']];
+$('finishes').innerHTML=FS.map(([f,t,d,pos,alt],i)=>`<span class="finish-anchor" aria-hidden="true" id="${t.toLowerCase().replace(/[^a-z]+/g,'-')}"></span><article class="fp"><div class="fpi"><img src="img/${f}.webp" alt="${esc(alt||t+': '+d)}" style="object-position:${pos}" loading="${i<2?'eager':'lazy'}"><div class="shade"></div></div>${i===0?'<p class="fhead">Signature finishes</p>':''}<span class="pill">${t}</span><div class="dots" aria-hidden="true">${FS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="fcap"><h3>${t}</h3><p>${d}</p></div></article>`).join('');
 const fps=[...document.querySelectorAll('.fp')];
 
 /* statement words */
