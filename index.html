@@ -606,7 +606,7 @@ const FS=[
  ['fireplace-living',artisticTitle,artisticDescription,'50% 42%','Mandala centered above a fireplace on a mottled plaster wall'],
  ['lime-doors','Lime paint','Soft brushwork brings subtle changes in tone to walls, ceilings and closet doors.','48% 54%','Lime-painted closet doors with a warm, softly mottled finish and dark knobs'],
  ['relief-fireplace','Sculpted plaster','Arches, niches and curves formed and finished in one material.','50% 44%','A woman framed by leafy branches in a sculpted plaster relief at Hotel Laguna in Laguna Beach'],
- ['niches','Commercial','Bars, retail and hospitality spaces with a finish guests touch.','48% 49%','Rounded plaster niches beside a tall gridded window and curved bar seating']];
+ ['commercial-interior','Commercial','Bars, retail and hospitality spaces with a finish guests touch.','47% 25%','Curved plaster ceiling above tall grid windows and banquette seating in a hospitality space']];
 $('finishes').innerHTML=FS.map(([f,t,d,pos,alt],i)=>`<span class="finish-anchor" aria-hidden="true" id="${t.toLowerCase().replace(/[^a-z]+/g,'-')}"></span><article class="fp"><div class="fpi"><img src="img/${f}.webp" alt="${esc(alt||t+': '+d)}" style="object-position:${pos}" loading="${i<2?'eager':'lazy'}"><div class="shade"></div></div>${i===0?'<p class="fhead">Signature finishes</p>':''}<span class="pill">${t}</span><div class="dots" aria-hidden="true">${FS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="fcap"><h3>${t}</h3><p>${d}</p></div></article>`).join('');
 const fps=[...document.querySelectorAll('.fp')];
 
@@ -621,14 +621,12 @@ const G=[
   ["malibu-shower","Malibu shower","Showers & baths","Microcement shower with a wood bench and a recessed niche"],
   ["wave-relief","Wave relief","Sculpted plaster","Curving relief wall with fine combed lines beneath a ribbon of light"],
   ["arches","Entry arches","Commercial","Rounded plaster arches at a commercial entrance"],
-  ["fireplace-living","Venetian fireplace wall","Fireplaces"],
   ["bar-front","Checkout counter with inset logo","Commercial","Vuori checkout counter with an inset circular logo and a recessed border"],
-  ["arched-fireplace","Arched fireplace","Fireplaces","White plaster arch framing a black firebox above a continuous raised hearth"],
+  ["arched-fireplace-contrast","Arched fireplace","Fireplaces","White plaster arch surrounding a charcoal recess and black glass firebox"],
   ["primary-bath","Primary bath","Showers & baths"],
   ["relief-fireplace","Sculpted relief","Hotel","Sculpted plaster relief of a woman among leafy branches at Hotel Laguna in Laguna Beach"],
   ["niches","Niches and built-ins","Commercial","Rounded plaster niches beside a tall window and curved seating"],
   ["warm-plaster","Clay plaster interior","Walls & ceilings","Warm clay plaster walls with dark window trim and hanging ring lights"],
-  ["commercial-interior","Hospitality interior","Commercial"],
   ["venetian-texture","Artistic Plaster Design","Walls","Textured gray plaster wall behind a wooden chair"],
   ["silver-chula-vista","Silver plaster, Chula Vista","Showers & baths","Detail of the silver plaster bathroom finish in Chula Vista"],
   ["portola-bedroom","Lime paint bedroom","Walls & ceilings"],
@@ -657,7 +655,7 @@ for(const c of new Set(G.map(item=>item[2])))category.add(new Option(c,c));
 function showProjects(){
   projects=G.filter(([, ,c])=>!category.value||category.value===c);
   track.innerHTML=projects.map(([f,t,c,alt=t],i)=>{
-    const object=c==='Decorative objects'||c==='Art & relief'||f==='relief-fireplace'||f==='bar-front';
+    const object=c==='Decorative objects'||c==='Art & relief'||f==='relief-fireplace'||f==='bar-front'||f==='arched-fireplace-contrast';
     return `<button class="card${object?' object':''}" data-i="${i}"><div class="ph"><img src="img/${f}.webp" loading="lazy" draggable="false" alt="${esc(alt)}"></div><h3>${esc(t)}</h3><span>${esc(c)}</span></button>`;
   }).join('');
   cards=[...track.children];
