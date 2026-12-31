@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>Preview · Deco Studio | Venetian Plaster &amp; Tadelakt, San Diego &amp; Southern California</title>
+<title>Deco Studio | Venetian Plaster &amp; Tadelakt, San Diego &amp; Southern California</title>
 <meta name="description" content="Deco Studio applies Venetian plaster, tadelakt, Roman clay, microcement and lime paint by hand for homes and businesses across Southern California from a San Diego studio. Licensed, bonded and insured. CSLB #1101656.">
 <link rel="canonical" href="https://decostudiosd.com/">
 <link rel="icon" href="/favicon.png" type="image/png">
@@ -345,7 +344,9 @@ body:has(dialog[open]){overflow:hidden}
 .tabs button[aria-selected=true]{color:var(--cream)}
 .tabs button[aria-selected=true]::after{content:"";width:30px;height:1.5px;background:#a8864a}
 .view{position:sticky;top:96px}
-.view canvas{width:100%;aspect-ratio:4/3;border-radius:3px;display:block;background:#cfc7b8;cursor:crosshair;touch-action:pan-y}
+.finish-photo{width:100%;aspect-ratio:4/3;border:0;padding:0;border-radius:3px;overflow:hidden;display:block;background:#3a3129;cursor:zoom-in}
+.finish-photo img{width:100%;height:100%;object-fit:cover}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.finish-photo img{transition:object-position .25s ease-out}}
 .vinfo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:22px}
 .vinfo h3{font-size:28px;margin-bottom:10px}
 .vinfo p{margin:0;color:#b9ae9d}
@@ -358,26 +359,26 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:860px){.fin .wrap{grid-template-columns:minmax(0,1fr)}.view{position:static}.tabs{flex-direction:row;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;padding-bottom:4px}.tabs button{flex:none;border:1px solid #3a3129!important;border-radius:999px;padding:0 18px;font-size:14px;min-height:44px;scroll-snap-align:start}.tabs button[aria-selected=true]{background:var(--cream);color:var(--deep)}.tabs button::after{display:none!important}.vinfo{grid-template-columns:minmax(0,1fr)}}
 .boards{max-width:1320px;margin:clamp(40px,6vw,84px) auto 0;border-top:1px solid #453a31;padding-top:32px}
 .boards h3{font-size:clamp(23px,2.4vw,32px)}
-#samples{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(7px,1vw,16px);margin-top:22px}
-#samples button{border:0;background:transparent;padding:0;cursor:zoom-in;overflow:hidden;border-radius:3px}
-#samples img{width:100%;aspect-ratio:1;object-fit:cover;transition:scale .5s}
-#samples button:hover img{scale:1.06}
-@media(max-width:860px){#samples{grid-template-columns:repeat(3,1fr)}}
+#samples{--gap:clamp(8px,1.3vw,18px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);margin-top:22px}
+#samples button{flex:0 0 calc((100% - 4 * var(--gap))/5);border:0;background:transparent;padding:0;cursor:zoom-in;border-radius:3px;transition:translate .3s}
+#samples img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:inherit}
+@media(hover:hover){#samples button:hover{translate:0 -4px}}
+@media(max-width:860px){#samples button{flex-basis:calc((100% - 2 * var(--gap))/3)}}
 </style>
 <section class="band fin" id="explore">
   <div class="wrap">
     <div>
       <h2>Feel the finish</h2>
-      <p class="lede">Move across the panel to see how each finish takes the light. Gloss comes from burnishing, not from paint.</p>
+      <p class="lede">Choose a finish to explore its color and texture. Select the photo to see the full image.</p>
       <div class="tabs" id="tabs" role="tablist" aria-label="Plaster finishes"></div>
     </div>
-    <div class="view">
-      <canvas id="fcan" role="img" aria-label="Animated plaster texture"></canvas>
+    <div class="view" id="finish-panel" role="tabpanel" aria-labelledby="tab-0">
+      <button class="finish-photo" id="finish-photo" aria-haspopup="dialog"><img id="finish-image" loading="lazy" alt=""></button>
       <div class="vinfo">
         <div><h3 id="fname"></h3><p id="fdesc"></p></div>
         <dl style="margin:0"><dt>Best for</dt><dd id="fbest"></dd><dt>Sheen</dt><dd style="margin:0"><div class="sheen"><i id="fsheen"></i></div><span><em>Matte</em><em>Polished</em></span></dd></dl>
       </div>
-      <p class="note">Textures are drawn live to show character; final color and pattern are set on sample boards.</p>
+      <p class="note">We confirm the final color and texture on a sample board in your space.</p>
     </div>
   </div>
   <div class="boards" id="boards"><h3>Studio sample boards</h3><div id="samples"></div></div>
@@ -571,7 +572,7 @@ form .btn{justify-self:start}
       <label class="full">Tell us about it<textarea id="f-msg" name="message" placeholder="Rooms, finish ideas, timing"></textarea></label>
       <p class="full note" style="grid-column:1/-1;margin:0">Have plans or photos? Email them to david@decostudiosd.com, and we will match them to your request.</p>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <button class="btn" type="button" disabled>Send request</button><span class="note">Contact form disabled for this preview.</span>
+      <button class="btn" type="submit">Send request</button>
       <p id="sent" role="status"></p>
     </form>
   </div>
@@ -603,6 +604,9 @@ footer{background:var(--acc);color:var(--accink);padding:clamp(48px,7vw,96px) ma
 
 <script>
 {
+/* Form delivery: FORM_KEY is the Web3Forms access key (public by design; it can only email CONTACT_EMAIL's inbox). Empty = open the visitor's email app instead. */
+const FORM_KEY='fe14c6e3-4a30-49d8-a6cd-b9a933b99d4f';
+const CONTACT_EMAIL='david@decostudiosd.com';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(RM)document.documentElement.classList.add('rm');
 const $=id=>document.getElementById(id),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -651,6 +655,26 @@ const G=[
   ["trailing-planter","Trailing planter","Decorative objects","Trailing vines spilling over a pale cylindrical plaster pot"]
 ];
 const boards=[
+  [9555,"Ivory","Pale ivory plaster with a fine, even texture"],
+  [9609,"White fluting","White plaster with crisp vertical flutes"],
+  [9593,"Soft gray","Soft gray plaster with faint diagonal trowel marks"],
+  [9598,"Pale bands","Warm gray plaster with two lighter vertical bands"],
+  [9604,"Cream fluting","Cream plaster with narrow, evenly spaced ridges"],
+  [9616,"Sand and chalk","Sandy texture fading into a smooth pale lower band"],
+  [9633,"Beige","Beige plaster with scattered patches of fine texture"],
+  [9621,"Stone gray","Gray beige plaster with a deeply pitted surface"],
+  [9582,"Olive sand","Muted olive and sand tones on a softly mottled surface"],
+  [9646,"Ochre","Warm ochre plaster with subtle sweeping marks"],
+  [9577,"Gold and cream","Broad gold and cream strokes over a warm base"],
+  [9568,"Copper flecks","Copper and gold patches across pale textured plaster"],
+  [9656,"Pale bronze","Bronze tones with scattered silvery highlights"],
+  [9564,"Copper stripes","Copper tones with horizontal stripes and darker patches"],
+  [9650,"Deep brown","Dark brown plaster with a mottled charcoal edge"],
+  [9588,"Layered gray","Layered silver gray trowel strokes darkening to one side"],
+  [9548,"Slate blue","Blue gray plaster with clouds of muted green"],
+  [9667,"Rust and blue","Wide blue veins crossing a rust red surface"],
+  [9661,"Copper and green","Curved copper and blue green bands against black plaster"]
+].map(([id,title,alt])=>['sample-'+id,title,'Board '+id,alt]).concat([
   ["sample-pearl","Pearl gray","Sample boards","Pale gray plaster sample with a softly rounded corner"],
   ["sample-crosshatch","Crosshatch","Sample boards","Cream finish with patches of fine crosshatched texture"],
   ["sample-sand","Warm sand","Sample boards","Sand-colored sample board with a softly mottled surface"],
@@ -660,7 +684,7 @@ const boards=[
   ["sample-mist","Smoked silver","Sample boards","Clouds of charcoal and silver on a textured sample board"],
   ["sample-reed","Vertical grain","Sample boards","Fine vertical ridges in a deep plum finish"],
   ["sample-pattern","Floral stencil","Sample boards","Four floral patterns in copper tones on a dark sample board"]
-];
+]);
 const track=$('track'),category=$('category'),tprev=$('tprev'),tnext=$('tnext');
 let projects=G,cards=[];
 for(const c of new Set(G.map(item=>item[2])))category.add(new Option(c,c));
@@ -677,7 +701,7 @@ function showProjects(){
   reel();
 }
 category.addEventListener('change',showProjects);
-$('samples').innerHTML=boards.map(([f,t,,alt],i)=>`<button data-i="${i}" title="${esc(t)}"><img loading="lazy" src="img/${f}.webp" alt="${esc(alt)}"></button>`).join('');
+$('samples').innerHTML=boards.map(([f,t,c,alt],i)=>`<button data-i="${i}" title="${esc(t)} · ${c}"><img loading="lazy" width="480" height="480" style="height:auto" src="img/boards/${f}.webp" alt="${c} · ${esc(alt)}"></button>`).join('');
 function reel(){const max=track.scrollWidth-track.clientWidth,x=track.scrollLeft;prog.style.width=(max>0?x/max*100:100)+'%';tprev.disabled=x<4;tnext.disabled=x>max-4;
   if(!RM){const tr=track.getBoundingClientRect();cards.forEach(c=>{if(c.classList.contains('object'))return;const cr=c.getBoundingClientRect();if(cr.right<tr.left||cr.left>tr.right)return;const o=(cr.left+cr.width/2-tr.left)/tr.width-.5;c.querySelector('img').style.transform=`translateX(${(-8-o*8).toFixed(2)}%)`})}}
 const stepW=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0);
@@ -790,50 +814,46 @@ const T=[['A','Shower walls','Tadelakt',186],['B','Fireplace surround','Fluted p
 $('take').innerHTML=T.map(([k,a,f,s])=>`<div><span><b>${k} · ${a}</b> ${f}</span><s style="width:${s/186*100}%"></s><em>${s} sq ft</em></div>`).join('');
 const sheet=$('sheet'),lns=[...sheet.querySelectorAll('.ln')],hls=[...sheet.querySelectorAll('.hl2,.lab')],bars=[...sheet.querySelectorAll('.take s')];
 
-/* plaster noise + finish explorer */
-function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function noise(seed){const r=rng(seed),g=new Float32Array(65536);for(let i=0;i<65536;i++)g[i]=r();const v=(x,y)=>g[((y&255)<<8)|(x&255)],s=t=>t*t*(3-2*t);
-  return(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),u=s(x-xi),w=s(y-yi),a=v(xi,yi),b=v(xi+1,yi),c=v(xi,yi+1),d=v(xi+1,yi+1);return a+(b-a)*u+(c-a)*w+(a-b-c+d)*u*w}}
-function fbm(n,x,y,o){let t=0,a=.5,f=1,m=0;for(let i=0;i<o;i++){t+=a*n(x*f,y*f);m+=a;a*=.5;f*=2}return t/m}
-function tex(w,h,o){
-  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data,n=noise(o.seed),r=rng(o.seed+9),k=600/w/o.scale;
-  for(let py=0;py<h;py++)for(let px=0;px<w;px++){
-    const u=px*k,v=py*k*(o.stretch||1);
-    const q=o.warp?fbm(n,u+o.warp*fbm(n,u+5.2,v+1.3,3),v+o.warp*fbm(n,u+1.7,v+9.2,3),4):fbm(n,u,v,5);
-    const val=(q-.5)*o.vari+(r()-.5)*o.grain,i=(py*w+px)*4;
-    d[i]=o.base[0]*(1+val);d[i+1]=o.base[1]*(1+val);d[i+2]=o.base[2]*(1+val);d[i+3]=255}
-  x.putImageData(im,0,0);x.lineCap='round';
-  for(let i=0;i<o.strokes;i++){x.globalAlpha=o.sa*(.3+r()*.7);x.strokeStyle=r()<.55?'#fff':'#2a1c10';x.lineWidth=w*(.006+r()*.035);const cx=r()*w,cy=r()*h,rad=w*(.08+r()*.3),a0=r()*6.28;x.beginPath();x.arc(cx,cy,rad,a0,a0+.3+r()*.8);x.stroke()}
-  x.globalAlpha=1;
-  if(o.tint){const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,o.tint[0]);g.addColorStop(1,o.tint[1]);x.globalCompositeOperation='overlay';x.fillStyle=g;x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over'}
-  return c}
+/* Finish photographs */
 const F=[
- {n:'Tadelakt',d:'Moroccan lime plaster, compacted with a stone and polished with olive-oil soap until it sheds water.',b:'Showers, tubs, vanities, sinks',s:72,t:{seed:11,scale:150,base:[206,182,152],vari:.22,grain:.025,warp:1.6,strokes:14,sa:.03},g:.55},
- {n:'Marmorino',d:'Lime putty and marble dust troweled in thin layers, then burnished to a soft stone sheen.',b:'Feature walls, fireplaces, hoods',s:60,t:{seed:21,scale:110,base:[216,210,198],vari:.16,grain:.05,strokes:120,sa:.035},g:.45},
- {n:'Roman clay',d:'A matte troweled finish with cloudy color movement and soft, overlapping marks.',b:'Bedrooms, living rooms, ceilings',s:16,t:{seed:31,scale:190,base:[184,164,140],vari:.3,grain:.03,warp:2.2,strokes:50,sa:.025},g:.12},
- {n:'Microcement',d:'A thin cement coating that wraps floors, walls and stairs with no grout lines.',b:'Floors, showers, counters, exteriors',s:36,t:{seed:41,scale:70,base:[168,165,159],vari:.12,grain:.12,strokes:10,sa:.04},g:.25},
- {n:'Lime paint',d:'Brushed lime wash that dries chalky, with gentle shifts of tone across the wall.',b:'Whole rooms, ceilings, doors, exteriors',s:6,t:{seed:51,scale:120,base:[201,202,190],vari:.2,grain:.04,warp:1,stretch:.35,strokes:0,sa:0},g:.06},
- {n:'Metallic',d:'Plaster with metallic pigment that flashes and darkens as you move past it.',b:'Bars, retail, statement walls',s:88,t:{seed:61,scale:100,base:[190,178,156],vari:.24,grain:.05,strokes:90,sa:.035,tint:['rgba(255,230,170,.55)','rgba(120,110,100,.5)']},g:.8}];
-const tabs=$('tabs'),can=$('fcan'),cx=can.getContext('2d');let cur=0,cache={},base=null,ptr=null,px=.6,py=.35,vis=false,raf=0;
-tabs.innerHTML=F.map((f,i)=>`<button role="tab" id="tab-${i}" aria-selected="${i===0}" aria-controls="fcan">${f.n}</button>`).join('');
-function csize(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.min(900,Math.round(can.clientWidth*dpr))||600;return[w,Math.round(w*.75)]}
-function pick(i){cur=i;const f=F[i];[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));$('fname').textContent=f.n;$('fdesc').textContent=f.d;$('fbest').textContent=f.b;$('fsheen').style.width=f.s+'%';
-  const[w,h]=csize(),key=i+'-'+w;base=cache[key]||(cache[key]=tex(w,h,f.t));can.width=w;can.height=h;draw(performance.now())}
-function draw(t){if(!base)return;const w=can.width,h=can.height,f=F[cur];
-  if(!ptr&&!RM){px=.5+.32*Math.sin(t/2300);py=.45+.25*Math.sin(t/1700)}
-  cx.drawImage(base,0,0);
-  const X=px*w,Y=py*h,g=cx.createRadialGradient(X,Y,0,X,Y,w*(.35+.3*(1-f.g)));
-  g.addColorStop(0,`rgba(255,248,235,${.05+f.g*.32})`);g.addColorStop(1,'rgba(255,248,235,0)');
-  cx.globalCompositeOperation='lighter';cx.fillStyle=g;cx.fillRect(0,0,w,h);
-  const s=cx.createLinearGradient(X,Y,w-X,h-Y);s.addColorStop(0,'rgba(0,0,0,0)');s.addColorStop(1,`rgba(40,25,10,${.12+f.g*.18})`);
-  cx.globalCompositeOperation='multiply';cx.fillStyle=s;cx.fillRect(0,0,w,h);cx.globalCompositeOperation='source-over'}
-function loop(t){draw(t);raf=vis&&!RM?requestAnimationFrame(loop):0}
+ {n:'Tadelakt',d:'Moroccan lime plaster, compacted with a stone and polished with olive-oil soap until it sheds water.',b:'Showers, tubs, vanities, sinks',s:72,photo:'finish-tadelakt',alt:'Charcoal brown Tadelakt with dark, mottled patches'},
+ {n:'Marmorino',d:'Lime putty and marble dust troweled in thin layers, then burnished to a soft stone sheen.',b:'Feature walls, fireplaces, hoods',s:60,photo:'finish-marmorino',alt:'Warm light falling across a blue gray Marmorino wall'},
+ {n:'Clay',d:'A matte troweled finish with cloudy color movement and soft, overlapping marks.',b:'Bedrooms, living rooms, ceilings',s:16,photo:'finish-clay',alt:'Soft beige clay plaster with fine patches of grain'},
+ {n:'Microcement',d:'A thin cement coating that wraps floors, walls and stairs with no grout lines.',b:'Floors, showers, counters, exteriors',s:36,photo:'finish-microcement',alt:'Pale gray microcement with delicate surface texture'},
+ {n:'Lime paint',d:'Brushed lime wash that dries chalky, with gentle shifts of tone across the wall.',b:'Whole rooms, ceilings, doors, exteriors',s:6,photo:'finish-lime-paint',alt:'Warm ochre lime paint with subtle brush marks'},
+ {n:'Metallic',d:'Plaster with metallic pigment that flashes and darkens as you move past it.',b:'Bars, retail, statement walls',s:88,photo:'finish-metallic',alt:'Copper colored metallic plaster with horizontal bands of light'}];
+const finishPhotos=F.map(f=>[f.photo,f.n,'Finish',f.alt]);
+const tabs=$('tabs'),finishImage=$('finish-image'),finishPhoto=$('finish-photo');
+let cur=0;
+tabs.innerHTML=F.map((f,i)=>'<button role="tab" id="tab-'+i+'" aria-controls="finish-panel">'+f.n+'</button>').join('');
+function pick(i){
+  cur=i;
+  const f=F[i];
+  [...tabs.children].forEach((button,j)=>{
+    button.setAttribute('aria-selected',j===i);
+    button.tabIndex=j===i?0:-1
+  });
+  $('finish-panel').setAttribute('aria-labelledby','tab-'+i);
+  $('fname').textContent=f.n;
+  $('fdesc').textContent=f.d;
+  $('fbest').textContent=f.b;
+  $('fsheen').style.width=f.s+'%';
+  finishPhoto.setAttribute('aria-label','Enlarge '+f.n+' photo');
+  finishImage.alt=f.alt;
+  finishImage.style.objectPosition='center';
+  finishImage.src='img/'+f.photo+'.webp'
+}
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick([...tabs.children].indexOf(b))});
 tabs.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();const i=(cur+k+F.length)%F.length;pick(i);tabs.children[i].focus()}});
-can.addEventListener('pointermove',e=>{const r=can.getBoundingClientRect();ptr=1;px=(e.clientX-r.left)/r.width;py=(e.clientY-r.top)/r.height;if(RM)draw(0)});
-can.addEventListener('pointerleave',()=>{ptr=null});
-const canIO=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf&&!RM)raf=requestAnimationFrame(loop)});canIO.observe(can);
-const canRO=new ResizeObserver(()=>{const[w]=csize();if(w!==can.width)pick(cur)});canRO.observe(can);
+finishPhoto.addEventListener('click',()=>openLb(cur,finishPhotos));
+if(!RM){
+  finishPhoto.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    const r=finishPhoto.getBoundingClientRect();
+    finishImage.style.objectPosition=(e.clientX-r.left)/r.width*100+'% '+(e.clientY-r.top)/r.height*100+'%'
+  });
+  finishPhoto.addEventListener('pointerleave',()=>{finishImage.style.objectPosition='center'})
+}
 pick(0);
 
 /* video plays only while visible */
@@ -892,8 +912,18 @@ showProjects();frame();
 /* role links preselect form */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-role]');if(a)$('f-role').value=a.dataset.role});
 
-/* Review only. No submissions from this preview. */
-$('form').addEventListener('submit',e=>e.preventDefault());
+/* form */
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,n=$('f-name').value.trim(),m=$('f-email').value.trim();
+  if(!n||!/.+@.+\..+/.test(m)){$('sent').textContent='Please add your name and a valid email.';return}
+  if(f.botcheck?.checked)return;
+  const d=Object.fromEntries(new FormData(f)),subj='New website inquiry: '+d.type+(d.city?' in '+d.city:'');
+  if(FORM_KEY){const b=f.querySelector('button[type=submit]'),fd=new FormData();
+    [['access_key',FORM_KEY],['subject',subj],['from_name','Deco Studio website'],['name',d.name],['email',d.email],['Phone',d.phone||'—'],['I am a',d.role],['Project',d.type],['Location',d.city||'—'],['Message',d.message||'—']].forEach(([k,v])=>fd.append(k,v));
+    b.disabled=true;$('sent').textContent='Sending…';
+    fetch('https://api.web3forms.com/submit',{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(r=>r.json()).then(j=>{if(!j.success)throw 0;$('sent').textContent=`Thanks, ${n}. Your request is in, and we will be in touch soon.`;f.reset()}).catch(()=>{$('sent').textContent=`That did not go through. Please email ${CONTACT_EMAIL} or call (619) 636-4373.`}).finally(()=>{b.disabled=false});return}
+  const body=`Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}\nI am a: ${d.role}\nProject: ${d.type}\nLocation: ${d.city}\n\n${d.message}`;
+  location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  $('sent').textContent=`Thanks, ${n}. Your email app should open with the details filled in. If it does not, email ${CONTACT_EMAIL} or call (619) 636-4373.`});
 }
 </script>
 </body>
